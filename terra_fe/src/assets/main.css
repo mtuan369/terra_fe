@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chặn cuộn ngang toàn trang trên Mobile */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Fix lỗi iOS tự động zoom khi gõ form */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-terra-paper font-sans text-terra-ink;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+    text-wrap: balance;
+    letter-spacing: 0.03em; 
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-terra-red ring-offset-2;
+  }
+}
+
+@layer components {
+  .text-gold-foil {
+    background-image: linear-gradient(120deg, theme('colors.terra.gold.dark') 0%, theme('colors.terra.gold.light') 45%, theme('colors.terra.gold.DEFAULT') 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-red {
+    @apply inline-flex items-center justify-center bg-terra-red px-8 py-4 font-bold text-white shadow-lg transition-colors hover:bg-terra-red-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-terra-gold focus-visible:ring-offset-2;
+  }
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center border border-terra-gold-light/70 px-8 py-4 font-bold text-terra-gold-light transition-colors hover:bg-terra-gold-light hover:text-terra-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-terra-gold-light;
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .animate-slow-zoom { animation: none !important; }
+    * { transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ============ NỘI DUNG BÀI VIẾT (soạn từ trang quản trị) ============ */
+@layer components {
+  .article-body {
+    @apply text-base leading-[1.85] text-terra-ink md:text-[17px];
+    overflow-wrap: anywhere;
+  }
+  .article-body > * + * { margin-top: 1.1em; }
+  .article-body h2 { @apply mt-10 font-serif text-2xl font-bold leading-snug text-terra-red md:text-3xl; }
+  .article-body h3 { @apply mt-8 font-serif text-xl font-bold leading-snug text-terra-gold-dark md:text-2xl; }
+  .article-body h4 { @apply mt-6 text-lg font-bold; }
+  .article-body p { text-align: left; }
+  .article-body a { @apply font-semibold text-terra-red underline underline-offset-2 hover:text-terra-red-deep; }
+  .article-body ul { @apply list-disc pl-6; }
+  .article-body ol { @apply list-decimal pl-6; }
+  .article-body li + li { margin-top: 0.4em; }
+  .article-body blockquote { @apply border-l-4 border-terra-gold bg-terra-gold-bg px-5 py-3 italic text-terra-dark; }
+  .article-body img { @apply mx-auto my-6 block h-auto max-w-full cursor-zoom-in rounded-sm shadow-md; }
+  .article-body iframe { @apply my-6 aspect-video h-auto w-full rounded-sm; }
+  .article-body strong { @apply font-bold; }
+  .article-body .ql-align-center { text-align: center; }
+  .article-body .ql-align-right { text-align: right; }
+  .article-body .ql-align-justify { text-align: justify; }
+
+  /* ===== BẢNG TRONG BÀI VIẾT =====
+     Trước đây chưa có kiểu bảng (Tailwind xóa hết viền) và chữ trong ô bị cắt giữa từ
+     ("Height-s") do overflow-wrap:anywhere -> bảng chỉ còn chữ, số rời rạc. */
+  .article-body .table-wrap {
+    @apply my-8 overflow-x-auto rounded-sm border border-terra-gold/40 bg-white shadow-sm;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .article-body .table-wrap table { @apply m-0 w-full text-left text-[14px] leading-[1.55] md:text-[15px]; border-collapse: separate; border-spacing: 0; }
+  .article-body .table-wrap caption { @apply px-4 py-2 text-left text-sm font-semibold italic text-terra-mid; caption-side: bottom; }
+  .article-body .table-wrap th,
+  .article-body .table-wrap td {
+    @apply border-b border-r border-terra-gold/25 px-3 py-2.5 align-top md:px-4 md:py-3;
+    min-width: 7.5rem;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .article-body .table-wrap th:last-child,
+  .article-body .table-wrap td:last-child { border-right: 0; }
+  .article-body .table-wrap tbody tr:last-child td { border-bottom: 0; }
+  .article-body .table-wrap thead th { @apply bg-terra-ink font-bold text-white; border-color: rgba(255, 255, 255, 0.12); }
+  .article-body .table-wrap tbody td { @apply bg-white; }
+  .article-body .table-wrap tbody tr:nth-child(even) td { @apply bg-terra-paper; }
+  .article-body .table-wrap tbody tr:hover td { @apply bg-terra-gold-bg; }
+  /* Cột đầu (tên dự án / kỳ nghỉ...) đậm và đứng yên khi vuốt ngang trên điện thoại */
+  .article-body .table-wrap tbody td:first-child { @apply font-semibold text-terra-ink; min-width: 8.5rem; }
+  .article-body .table-wrap th:first-child,
+  .article-body .table-wrap td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 rgba(192, 145, 45, 0.25); }
+  .article-body .table-wrap thead th:first-child { z-index: 2; }
+  .article-body .table-wrap a { @apply font-semibold; }
+  .article-body .table-wrap p { margin: 0; }
+  .article-body .table-hint { @apply -mb-6 mt-8 text-xs italic text-terra-mid md:hidden; }
+  @media (min-width: 768px) {
+    .article-body .table-wrap th:first-child,
+    .article-body .table-wrap td:first-child { position: static; box-shadow: none; }
+  }
+}
