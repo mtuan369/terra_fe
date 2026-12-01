@@ -19,6 +19,13 @@
             <span class="absolute bottom-0 left-0 h-[2px] w-full origin-right scale-x-0 bg-terra-gold transition-transform duration-300 ease-out group-hover:origin-left group-hover:scale-x-100"
                   :class="{ '!scale-x-100 !origin-left': isActive(l.to) }"></span>
           </router-link>
+          <!-- Dự án trọng điểm: Cyra Estero -->
+          <router-link :to="lp('/cyra-estero')"
+            class="relative whitespace-nowrap rounded-full border border-terra-red px-3 py-1.5 font-serif text-[13px] font-bold uppercase tracking-wider text-terra-red transition-colors hover:bg-terra-red hover:text-white xl:text-[14px]"
+            :class="{ '!bg-terra-red !text-white': basePath === '/cyra-estero' }">
+            <span class="absolute -right-1 -top-1 flex h-2.5 w-2.5"><span class="absolute h-full w-full animate-ping rounded-full bg-terra-red opacity-60"></span><span class="relative h-2.5 w-2.5 rounded-full bg-terra-red"></span></span>
+            Cyra Estero
+          </router-link>
         </div>
         <div class="hidden h-6 w-px bg-terra-gold/40 xl:block"></div>
         <a :href="`tel:${company.hotline}`" @click="trackEvent('Click_Hotline', { location: 'navbar' })" class="hidden items-center gap-2 whitespace-nowrap font-bold tracking-wider text-terra-ink transition-colors hover:text-terra-red 2xl:flex">
@@ -51,6 +58,11 @@
           :class="isActive(l.to) ? 'text-terra-red' : 'text-terra-ink'"
           @click="isOpen = false">
           {{ t(l.key) }}
+        </router-link>
+
+        <!-- Dự án trọng điểm -->
+        <router-link :to="lp('/cyra-estero')" class="mt-5 flex items-center justify-between rounded-sm bg-terra-red px-4 py-3 font-serif text-lg font-bold text-white" @click="isOpen = false">
+          <span>★ Cyra Estero</span><span class="text-xs font-semibold uppercase tracking-wider text-terra-gold-light">{{ pick({ vi: 'Dự án trọng điểm', en: 'Spotlight', zh: '重点项目' }) }}</span>
         </router-link>
 
         <!-- Lối tắt vào thẳng từng dự án -->
@@ -89,7 +101,7 @@ import LangSwitch from './LangSwitch.vue'
 import { company } from '@/data/company'
 import { useLeadModal } from '@/composables/useLeadModal'
 import { trackEvent } from '@/utils/tracking'
-import { lp, splitPath, t } from '@/i18n'
+import { lp, splitPath, t, pick } from '@/i18n'
 
 const route = useRoute()
 const { openLead } = useLeadModal()
@@ -106,12 +118,12 @@ const links = [
 
 // Lối tắt các dự án trong menu điện thoại (tên riêng, không dịch)
 const projectLinks = [
+  { to: '/cyra-estero', label: 'Cyra Estero', code: 'CyraEstero' },
   { to: '/simona-heights', label: 'Simona Heights', code: 'SimonaHeights' },
   { to: '/qterra', label: "Q'Terra", code: 'QTerra' },
   { to: '/the-sailing', label: 'The Sailing', code: 'TheSailing' },
   { to: '/the-ocean-resort', label: 'The Ocean Resort', code: 'OceanResort' },
-  { to: '/altara-residences', label: 'Altara Residences', code: 'Altara' },
-  { to: '/cyra-estero', label: 'Cyra Estero', code: 'CyraEstero' }
+  { to: '/altara-residences', label: 'Altara Residences', code: 'Altara' }
 ]
 
 // Đường dẫn hiện tại quy về tiếng Việt để so sánh (VD /en/projects -> /du-an)

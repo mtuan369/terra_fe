@@ -5,7 +5,7 @@ import { hasTx, locale, t, tx } from '@/i18n'
 /**
  * Ảnh dự án do trang quản trị tải lên (GALLERY / AMENITIES / FLOOR_PLAN ...).
  * - Tiếng Việt: dùng chú thích admin nhập.
- * - EN/RU: chú thích admin là tiếng Việt nên thay bằng "<Tên dự án> – hình N".
+ * - EN/ZH: chú thích admin là tiếng Việt nên thay bằng "<Tên dự án> – hình N".
  * Không có ảnh trên máy chủ -> dùng ảnh mặc định (đã dịch) trong file data.
  */
 export async function loadMedia(code, type, fallback, { name = '', defaultCaption = '' } = {}) {
@@ -24,8 +24,8 @@ export async function loadMedia(code, type, fallback, { name = '', defaultCaptio
 
 /**
  * Sản phẩm do trang quản trị nhập (bảng giá / loại căn).
- * - EN/RU: chỉ dùng khi MỌI sản phẩm đều đã có tên dịch; nếu không thì dùng danh sách mặc định đã dịch
- *   (tránh trang tiếng Anh/Nga lẫn tiếng Việt).
+ * - EN/ZH: chỉ dùng khi MỌI sản phẩm đều đã có tên dịch; nếu không thì dùng danh sách mặc định đã dịch
+ *   (tránh trang tiếng Anh/Trung lẫn tiếng Việt).
  */
 export async function loadProducts(code, fallback) {
   try {

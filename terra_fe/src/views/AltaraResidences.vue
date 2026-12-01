@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <div class="overflow-x-clip">
     <section class="relative flex min-h-[70vh] md:min-h-[80vh] items-center overflow-hidden bg-terra-ink">
       <img :src="imgBanner" :alt="altara.ui.heroAlt" class="absolute inset-0 h-full w-full object-cover object-center md:object-top" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-r from-terra-ink/95 via-terra-ink/45 to-transparent"></div>
@@ -16,6 +16,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Mục lục nhanh: đưa mọi thông tin dự án lên ngay đầu trang -->
+    <ProjectQuickNav />
 
     <section class="border-b border-terra-gold/30 bg-white" data-aos="fade-up">
       <dl class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-terra-gold/30 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -41,7 +44,12 @@
         <div class="mt-10 md:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <article v-for="(item, i) in dynamicProducts" :key="item.key" class="flex flex-col overflow-hidden bg-white shadow-sm border border-terra-gold/20 group" data-aos="fade-up" :data-aos-delay="i * 100">
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-              <img :src="item.image || imgBanner" :alt="item.imageAlt || item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+              <img :src="item.image || imgBanner" :alt="item.imageAlt || item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" :style="item.image ? null : { objectPosition: ['15% 50%', '50% 50%', '85% 50%', '30% 30%'][i % 4] }" />
+              <!-- Chưa có ảnh riêng cho loại căn: hiện nhãn loại căn + diện tích để các thẻ phân biệt rõ -->
+              <div v-if="!item.image" class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-terra-ink/85 via-terra-ink/20 to-transparent p-4 text-left text-white">
+                <span class="w-fit bg-terra-red px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">{{ item.title }}</span>
+                <span v-if="item.area" class="mt-1 font-serif text-2xl font-bold text-terra-gold-light drop-shadow">{{ item.area }}</span>
+              </div>
             </div>
             <div class="flex flex-1 flex-col p-5 md:p-6 text-center font-sans">
               <h3 class="font-serif text-lg md:text-xl font-bold text-terra-ink">{{ item.title }}</h3>
@@ -56,6 +64,8 @@
       </div>
     </section>
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
+    <!-- Pháp lý & chính sách bán hàng -->
+    <ProjectDocs project-code="Altara" />
     <ProjectExtras project-code="Altara" />
 
     <!-- Tin tức dự án -->
@@ -100,6 +110,8 @@
 </template>
 
 <script setup>
+import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
+import ProjectDocs from '@/components/ProjectDocs.vue'
 import { ref, onMounted } from 'vue'
 import AOS from 'aos'
 import FaqAccordion from '@/components/FaqAccordion.vue'

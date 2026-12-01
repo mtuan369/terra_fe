@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <Transition name="lightbox-fade" appear>
-      <div v-if="modelValue !== null" class="fixed inset-0 z-[90] flex flex-col bg-black/92" role="dialog" aria-modal="true" :aria-label="current?.caption || t('media.view')" @click.self="close">
+      <div v-if="modelValue !== null" class="fixed inset-0 z-[90] flex flex-col bg-black/90" role="dialog" aria-modal="true" :aria-label="current?.caption || t('media.view')" @click.self="close">
         <div class="flex items-center justify-between px-4 py-3 text-white">
           <p class="text-sm text-terra-light">
             <span v-if="items.length > 1">{{ modelValue + 1 }} / {{ items.length }}</span>

@@ -46,9 +46,10 @@ export const simona = {
     { key: '1pn', title: 'Căn hộ 1 phòng ngủ', tier: 'Cao cấp' },
     { key: '2pn', title: 'Căn hộ 2 phòng ngủ', tier: 'Hạng sang' },
     { key: '3pn', title: 'Căn hộ 3 phòng ngủ', tier: 'Hạng sang' },
-    { key: 'triple', title: 'Căn hộ Triple Key', tier: 'Độc bản giới hạn' }
+    { key: 'triple', title: 'Căn hộ Triple Key', tier: 'Độc bản giới hạn' },
+    { key: 'penthouse', title: 'Pent Heights & Duplex', tier: 'Thông tầng 6m · 142 m²' }
   ],
-  productExtra: ['Căn hộ Duplex', 'Pent Heights'],
+  productExtra: [],
   productOptions: ['1 phòng ngủ', '2 phòng ngủ', '3 phòng ngủ', 'Triple Key', 'Duplex', 'Pent Heights'],
   concept: {
     title: 'Second Homes – căn hộ nghỉ dưỡng',
@@ -154,9 +155,10 @@ export const simonaI18n = {
       { title: '1-bedroom apartment', tier: 'Premium' },
       { title: '2-bedroom apartment', tier: 'Luxury' },
       { title: '3-bedroom apartment', tier: 'Luxury' },
-      { title: 'Triple Key apartment', tier: 'Limited edition' }
+      { title: 'Triple Key apartment', tier: 'Limited edition' },
+      { title: 'Pent Heights & Duplex', tier: '6 m double height · 142 m²' }
     ],
-    productExtra: ['Duplex apartments', 'Pent Heights'],
+    productExtra: [],
     productOptions: ['1 bedroom', '2 bedrooms', '3 bedrooms', 'Triple Key', 'Duplex', 'Pent Heights'],
     concept: {
       title: 'Second Homes – resort apartments',
@@ -206,89 +208,219 @@ export const simonaI18n = {
       hotline: 'Support hotline:'
     }
   },
-  ru: {
-    tagline: 'Новый уровень дома – новое качество жизни',
-    intro:
-      'Комплекс расположен на двух самых престижных фасадах в центре Старого квартала Куинёна, всего в 300 м от моря, с панорамным видом на море и лагуну Тхинай.',
-    facts: [{ label: 'фасада на главные улицы' }, { label: 'до моря' }, { label: 'апартаментов класса люкс' }, { label: 'этажей, 2 башни' }],
-    overview: [
-      ['Застройщик', 'ООО «Фу Ми Куинён» (инвестиции и строительство)'],
-      ['Адрес', 'ул. Чан Хынг Дао, 145A, район Куинён, провинция Зялай (угол ул. Чан Бинь Чонг)'],
-      ['Площадь участка', '7 071 м²'],
-      ['Плотность застройки', '44,86%'],
-      ['Масштаб', '2 башни по 29 надземных этажей и 2 подземных уровня'],
-      ['Продукты', '626 апартаментов класса люкс, дуплексы, Pent Heights'],
-      ['Дизайн', 'Стиль ар-деко, курортные апартаменты (second home)']
+  zh: {
+    "tagline": "升级家园 – 提升生活品质",
+    "intro": "坐落于归仁古城中心两条最珍贵的临街位置，距海仅300米，饱览大海与施耐潟湖全景。",
+    "facts": [
+      {
+        "label": "面临主干道"
+      },
+      {
+        "label": "到海滩"
+      },
+      {
+        "label": "套豪华公寓"
+      },
+      {
+        "label": "层，2栋塔楼"
+      }
     ],
-    towers: [{ sub: 'Башня класса люкс «Гавань»' }, { sub: 'Премиальная башня «Сердце залива»' }],
-    market: {
-      title: 'Куинён – набирающее популярность направление',
-      points: [
-        'Его называют «Мальдивами Вьетнама»',
-        'Более 9 миллионов туристов в год',
-        'Несколько пляжей входят в число самых красивых во Вьетнаме',
-        'Международные СМИ включили его в список трендовых направлений 2026 года'
+    "overview": [
+      [
+        "开发商",
+        "富美归仁建设投资有限公司"
+      ],
+      [
+        "位置",
+        "嘉莱省归仁坊陈兴道街145A号（陈平仲街转角）"
+      ],
+      [
+        "土地面积",
+        "7,071 m²"
+      ],
+      [
+        "建筑密度",
+        "44.86%"
+      ],
+      [
+        "规模",
+        "2栋塔楼，地上29层，地下2层"
+      ],
+      [
+        "产品",
+        "626套豪华公寓、复式公寓、Pent Heights"
+      ],
+      [
+        "设计",
+        "Art Deco 风格，度假式第二居所"
+      ]
+    ],
+    "towers": [
+      {
+        "sub": "豪华“Harbour”塔楼"
+      },
+      {
+        "sub": "高端“Heart of the Bay”塔楼"
+      }
+    ],
+    "market": {
+      "title": "归仁，冉冉升起的旅游胜地",
+      "points": [
+        "常被誉为“越南的马尔代夫”",
+        "每年接待超过900万游客",
+        "多处海滩跻身越南最美海滩之列",
+        "被国际媒体评为2026年热门目的地之一"
       ]
     },
-    location: {
-      lead:
-        'Simona Heights находится в центре Старого квартала Куинёна, между портом и заливом. Планировка открывает вид на море и лагуну Тхинай, а рядом – медицина, школы, магазины и развлечения.',
-      streets: ['Чан Хынг Дао', 'Чан Бинь Чонг']
+    "location": {
+      "lead": "Simona Heights 位于归仁古城中心，介于港口与海湾之间。设计让公寓坐拥大海和施耐潟湖景观，可快速通达医疗、学校、购物和娱乐设施。",
+      "streets": [
+        "陈兴道街",
+        "陈平仲街"
+      ]
     },
-    products: [
-      { title: 'Апартаменты с 1 спальней', tier: 'Премиум' },
-      { title: 'Апартаменты с 2 спальнями', tier: 'Люкс' },
-      { title: 'Апартаменты с 3 спальнями', tier: 'Люкс' },
-      { title: 'Апартаменты Triple Key', tier: 'Ограниченная серия' }
+    "products": [
+      {
+        "title": "一居室公寓",
+        "tier": "高端"
+      },
+      {
+        "title": "两居室公寓",
+        "tier": "豪华"
+      },
+      {
+        "title": "三居室公寓",
+        "tier": "豪华"
+      },
+      {
+        "title": "Triple Key 公寓",
+        "tier": "限量珍藏"
+      },
+      {
+        "title": "Pent Heights 与复式",
+        "tier": "6米挑高 · 142 m²"
+      }
     ],
-    productExtra: ['Дуплексы', 'Pent Heights'],
-    productOptions: ['1 спальня', '2 спальни', '3 спальни', 'Triple Key', 'Дуплекс', 'Pent Heights'],
-    concept: {
-      title: 'Second Homes – курортные апартаменты',
-      text:
-        'Изысканный дизайн ар-деко в каждой квартире создаёт ощущение роскошного курорта у себя дома. Апартаменты можно использовать для жизни, отдыха или сдавать в аренду для дохода.',
-      bullets: ['Новый уровень дома и жизни', 'Стабильный арендный доход', 'Рост стоимости актива со временем']
+    "productExtra": [],
+    "productOptions": [
+      "一居室",
+      "两居室",
+      "三居室",
+      "Triple Key",
+      "复式",
+      "Pent Heights"
+    ],
+    "concept": {
+      "title": "第二居所 – 度假公寓",
+      "text": "每套公寓均采用精致的 Art Deco 设计，在家即可享受豪华度假感受。业主可自住、度假或出租获取收益。",
+      "bullets": [
+        "升级家园与生活",
+        "可持续租金收益",
+        "资产价值随时间增长"
+      ]
     },
-    amenitiesLead: 'Инфраструктура от первого этажа до крыши: сады, бассейны, спортивные зоны и пространства для общения жителей.',
-    amenities: [
-      { caption: 'Центральный парк' }, { caption: 'Детский сад-парк' }, { caption: 'Фонтан' }, { caption: 'Сад с тренажёрами' },
-      { caption: 'Детская площадка' }, { caption: 'Садовый лаунж' }, { caption: 'Кофейный сад' }, { caption: 'Джакузи' },
-      { caption: 'Детский бассейн' }, { caption: 'Парадное лобби' }, { caption: 'Стеклянный арт-мост' }, { caption: 'Сад для барбекю' },
-      { caption: 'Sky Walk' }, { caption: 'Sky Lounge' }, { caption: 'Сад в облаках' }, { caption: 'Сад для отдыха' }, { caption: 'Сад для йоги' }
+    "amenitiesLead": "从首层到顶层的配套：花园、泳池、运动区和住户社交空间。",
+    "amenities": [
+      {
+        "caption": "中央公园"
+      },
+      {
+        "caption": "儿童花园"
+      },
+      {
+        "caption": "喷泉"
+      },
+      {
+        "caption": "健身花园"
+      },
+      {
+        "caption": "儿童游乐区"
+      },
+      {
+        "caption": "花园休息区"
+      },
+      {
+        "caption": "咖啡花园"
+      },
+      {
+        "caption": "按摩池"
+      },
+      {
+        "caption": "儿童泳池"
+      },
+      {
+        "caption": "宏伟大堂"
+      },
+      {
+        "caption": "艺术玻璃桥"
+      },
+      {
+        "caption": "烧烤花园"
+      },
+      {
+        "caption": "空中步道"
+      },
+      {
+        "caption": "空中酒廊"
+      },
+      {
+        "caption": "空中花园"
+      },
+      {
+        "caption": "休闲花园"
+      },
+      {
+        "caption": "瑜伽花园"
+      }
     ],
-    gallery: [
-      { caption: 'Общий вид' }, { caption: 'Вид сверху' }, { caption: 'Бассейн' },
-      { caption: 'Sky Walk' }, { caption: 'Детская площадка' }, { caption: 'Уличный тренажёрный зал' }
+    "gallery": [
+      {
+        "caption": "整体效果图"
+      },
+      {
+        "caption": "鸟瞰图"
+      },
+      {
+        "caption": "游泳池"
+      },
+      {
+        "caption": "空中步道"
+      },
+      {
+        "caption": "儿童游乐区"
+      },
+      {
+        "caption": "户外健身"
+      }
     ],
-    disclaimer:
-      'Изображения, схемы и описания носят иллюстративный и справочный характер. Официальная информация о проекте определяется договором купли-продажи и документами, подписанными с клиентом.',
-    ui: {
-      seoTitle: 'Simona Heights Куинён – апартаменты класса люкс, ул. Чан Хынг Дао 145A | Terra Viet Land',
-      seoDesc: 'Simona Heights, Куинён (Вьетнам): 626 апартаментов класса люкс в двух 29-этажных башнях, 300 м до моря, дизайн ар-деко.',
-      heroKicker: 'Старый квартал Куинёна, 300 м до моря',
-      ctaPrice: 'Получить прайс и условия',
-      h2a: 'В центре Старого квартала Куинёна,',
-      h2b: 'между портом и заливом',
-      frontages: 'Два фасада:',
-      and: ' и ',
-      aerialAlt: 'Визуализация Simona Heights',
-      aerialCaption: 'Simona Heights – вид сверху',
-      explore: 'Пространства комплекса',
-      chooseMap: 'Выберите схему',
-      tabAmenities: 'Схема инфраструктуры',
-      tabMaster: 'Генплан',
-      altAmenities: 'Схема инфраструктуры Simona Heights',
-      altMaster: 'Генплан Simona Heights',
-      productsTitle: 'Типы апартаментов Simona',
-      segment: 'Сегмент',
-      priceFrom: 'Ориентировочная цена от',
-      getDetailPrice: 'Получить подробный прайс',
-      alsoHas: 'Также в проекте',
-      amenitiesTitle: 'Инфраструктура для жителей',
-      galleryTitle: 'Визуализации',
-      formTitle: 'Заявка на консультацию',
-      formSub: 'Оставьте контакты, и специалист Terra Viet Land пришлёт прайс-лист и условия продажи Simona Heights.',
-      hotline: 'Горячая линия:'
+    "disclaimer": "图片、平面图及描述仅供示意和参考。项目正式信息以与客户签订的买卖合同及文件为准。",
+    "ui": {
+      "seoTitle": "Simona Heights 归仁 – 陈兴道街145A号豪华公寓 | Terra Viet Land",
+      "seoDesc": "越南归仁 Simona Heights：两栋29层塔楼共626套豪华公寓，距海滩300米，Art Deco 设计。",
+      "heroKicker": "归仁古城，距海300米",
+      "ctaPrice": "获取价格表和销售政策",
+      "h2a": "坐落于归仁古城中心，",
+      "h2b": "介于港口与海湾之间",
+      "frontages": "两面临街：",
+      "and": "和",
+      "aerialAlt": "Simona Heights 效果图",
+      "aerialCaption": "Simona Heights 鸟瞰图",
+      "explore": "探索空间",
+      "chooseMap": "选择图纸",
+      "tabAmenities": "配套分布图",
+      "tabMaster": "总平面图",
+      "altAmenities": "Simona Heights 配套分布图",
+      "altMaster": "Simona Heights 总平面图",
+      "productsTitle": "Simona 户型",
+      "segment": "定位",
+      "priceFrom": "参考价格",
+      "getDetailPrice": "获取详细价格表",
+      "alsoHas": "项目还有",
+      "amenitiesTitle": "住户专属配套",
+      "galleryTitle": "效果图集",
+      "formTitle": "预约咨询",
+      "formSub": "留下您的联系方式，Terra Viet Land 顾问将为您发送 Simona Heights 的价格表和销售政策。",
+      "hotline": "咨询热线："
     }
   }
 }

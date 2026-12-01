@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <div class="overflow-x-clip">
     <!-- 1. HERO -->
     <section class="relative flex min-h-[70vh] md:min-h-[80vh] items-center overflow-hidden bg-terra-ink">
       <img :src="imgBanner" :alt="qterra.ui.heroAlt" class="absolute inset-0 h-full w-full object-cover object-center md:object-top" fetchpriority="high" />
@@ -17,6 +17,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Mục lục nhanh: đưa mọi thông tin dự án lên ngay đầu trang -->
+    <ProjectQuickNav />
 
     <!-- 2. SỐ LIỆU NHANH -->
     <section class="border-b border-terra-gold/30 bg-white" data-aos="fade-up">
@@ -65,6 +68,8 @@
       </div>
     </section>
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
+    <!-- Pháp lý & chính sách bán hàng -->
+    <ProjectDocs project-code="QTerra" />
     <ProjectExtras project-code="QTerra" />
 
     <!-- Tin tức dự án -->
@@ -201,6 +206,8 @@
 </template>
 
 <script setup>
+import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
+import ProjectDocs from '@/components/ProjectDocs.vue'
 import { computed, ref, onMounted } from 'vue'
 import AOS from 'aos'
 import BrandIcon from '@/components/BrandIcon.vue'
@@ -270,7 +277,7 @@ const activeLayout = computed(() => qterra.layouts.find((l) => l.key === layoutT
 const productImages = { studio: imgStudio, '1pn': img1PN, '2pn': img2PN, '2pn-goc': img2PNGoc }
 const staticProducts = qterra.products.map((p) => ({ ...p, image: productImages[p.key], key: p.key }))
 
-// Ảnh / sản phẩm từ trang quản trị (EN/RU: chỉ dùng khi đã dịch)
+// Ảnh / sản phẩm từ trang quản trị (EN/ZH: chỉ dùng khi đã dịch)
 const dynamicGallery = ref([])
 const fetchGallery = async () => { dynamicGallery.value = await loadMedia('QTerra', 'GALLERY', qterra.progress.photos, { name: "Q'Terra", defaultCaption: 'Tiến độ cập nhật' }) }
 const dynamicAmenities = ref([])

@@ -14,10 +14,10 @@ export const company = reactive({
   siteUrl: 'https://terravietland.com.vn',
   defaultOgImage: '',
   nameEn: 'Terra Viet Land Real Estate Trading & Services Co., Ltd.',
-  nameRu: 'ООО «Терра Вьет Ленд» – торговля и услуги в сфере недвижимости',
+  nameZh: 'Terra Viet Land 房地产贸易服务有限责任公司',
   address: 'Lô 225 Lê Đức Thọ, Phường Quy Nhơn, tỉnh Gia Lai, Việt Nam',
   addressEn: 'Lot 225 Le Duc Tho Street, Quy Nhon Ward, Gia Lai Province, Vietnam',
-  addressRu: 'Участок 225, ул. Ле Дык Тхо, район Куинён, провинция Зялай, Вьетнам',
+  addressZh: '越南嘉莱省归仁坊黎德寿街225号',
   taxCode: '4101689175',
   email: 'terravietland@gmail.com',
   hotline: rawHotline,
@@ -25,7 +25,7 @@ export const company = reactive({
   zalo: rawZalo,
   slogan: 'Kết nối con người - Kiến tạo tương lai',
   sloganEn: 'Connecting Values - Shaping The Future',
-  sloganRu: 'Соединяя людей – создавая будущее',
+  sloganZh: '连接价值 – 塑造未来',
   social: {
     facebook: 'https://www.facebook.com/TerraVietLand',
     youtube: 'https://www.youtube.com/@TerraVietLandTV',
@@ -44,7 +44,7 @@ export function applySettings(s = {}) {
   if (s.email) company.email = s.email
   if (s.address) company.address = s.address
   if (s.addressEn) company.addressEn = s.addressEn
-  if (s.addressRu) company.addressRu = s.addressRu
+  if (s.addressZh) company.addressZh = s.addressZh
   if (s.facebook) company.social.facebook = s.facebook
   if (s.youtube) company.social.youtube = s.youtube
   if (s.tiktok) company.social.tiktok = s.tiktok
@@ -107,7 +107,7 @@ const brandVi = {
   journey: ['Kết nối con người', 'Đồng hành cùng khách hàng', 'Chọn lọc sản phẩm giá trị', 'Phát triển cộng đồng', 'Kiến tạo tương lai']
 }
 
-// Bản tiếng Anh / tiếng Nga của nội dung thương hiệu
+// Bản tiếng Anh / tiếng Trung của nội dung thương hiệu
 const brandEn = {
   meaning:
     'The Terra Viet Land logo is more than the symbol of a modern real estate brand. It is a commitment to a lasting partnership between People – Customers – Products – Community, built on a different way of thinking and on smart, creative management.',
@@ -156,55 +156,97 @@ const brandEn = {
   journey: ['Connecting people', 'Standing by our customers', 'Selecting valuable products', 'Developing the community', 'Shaping the future']
 }
 
-const brandRu = {
-  meaning:
-    'Логотип Terra Viet Land – это не просто символ современного бренда недвижимости, а обязательство долгосрочного партнёрства между Людьми – Клиентами – Продуктом – Сообществом, основанного на нестандартном мышлении и умном, творческом управлении.',
-  promise:
-    'Больше, чем бренд недвижимости: мы создаём ценность жизни, укрепляем доверие и прокладываем путь в будущее.',
-  values: [
-    { icon: 'shield', title: 'Репутация', tail: '– наша основа' },
-    { icon: 'diamond', title: 'Реальная ценность', tail: '– наша цель' },
-    { icon: 'target', title: 'Клиент', tail: '– в центре внимания' },
-    { icon: 'bulb', title: 'Креативность', tail: '– наша движущая сила' },
-    { icon: 'community', title: 'Сообщество', tail: '– наша миссия' }
-  ],
-  pillars: [
+const brandZh = {
+  "meaning": "Terra Viet Land 标志不仅是现代房地产品牌的象征，更是“人 – 客户 – 产品 – 社区”之间长期合作的承诺，以与众不同的思维和智能、创新的管理方式打造。",
+  "promise": "不止是房地产品牌，我们创造生活价值，连接信任，引领未来。",
+  "values": [
     {
-      title: 'Люди',
-      items: [
-        'Человек – в центре всего',
-        'Профессиональная команда с новаторским мышлением',
-        'Прозрачная и ответственная среда для долгосрочного развития',
-        'Вместе с сотрудниками, партнёрами и сообществом'
-      ]
+      "icon": "shield",
+      "title": "信誉",
+      "tail": "是我们的根基"
     },
     {
-      title: 'Клиенты',
-      items: ['Клиент – наш партнёр', 'Понимание – Надёжность – Ответственность', 'Реальная ценность для клиента']
+      "icon": "diamond",
+      "title": "真实价值",
+      "tail": "是我们的目标"
     },
     {
-      title: 'Продукт',
-      items: [
-        'Тщательный отбор и развитие каждого продукта',
-        'Прозрачный юридический статус',
-        'Высокая ценность по 4 критериям: реальная стоимость, долгосрочный потенциал, качество жизни, устойчивость'
-      ]
+      "icon": "target",
+      "title": "客户",
+      "tail": "是我们的中心"
     },
     {
-      title: 'Сообщество',
-      items: ['Создаём цивилизованное, благополучное сообщество и устойчивые ценности для будущего']
+      "icon": "bulb",
+      "title": "创新",
+      "tail": "是我们的动力"
+    },
+    {
+      "icon": "community",
+      "title": "社区",
+      "tail": "是我们的使命"
     }
   ],
-  mindset: [
-    { title: 'Новаторское мышление', text: 'Постоянно учимся, следим за трендами и создаём особые решения.' },
-    { title: 'Гибкая стратегия', text: 'Современные модели управления, быстрая адаптация к рынку и готовность к переменам.' },
-    { title: 'Действовать первыми', text: 'Смело думать иначе, действовать иначе и быть другими, чтобы лидировать.' },
-    { title: 'Творческое управление', text: 'Технологии и цифровые процессы для профессиональной, современной и целостной экосистемы недвижимости.' }
+  "pillars": [
+    {
+      "title": "人",
+      "items": [
+        "以人为本",
+        "专业团队，创新思维",
+        "透明、负责、着眼长远发展的环境",
+        "与员工、合作伙伴和社区共同成长"
+      ]
+    },
+    {
+      "title": "客户",
+      "items": [
+        "客户是我们的同行者",
+        "理解 – 可靠 – 承诺",
+        "创造真实价值"
+      ]
+    },
+    {
+      "title": "产品",
+      "items": [
+        "精心甄选和开发每一个产品",
+        "法律透明",
+        "基于4项标准的卓越价值：真实价值、长期潜力、居住品质、可持续性"
+      ]
+    },
+    {
+      "title": "社区",
+      "items": [
+        "建设文明、繁荣的社区，为未来创造可持续价值"
+      ]
+    }
   ],
-  journey: ['Соединяем людей', 'Сопровождаем клиентов', 'Отбираем ценные объекты', 'Развиваем сообщество', 'Создаём будущее']
+  "mindset": [
+    {
+      "title": "创新思维",
+      "text": "持续学习，紧跟趋势，创造独特解决方案。"
+    },
+    {
+      "title": "灵活战略",
+      "text": "现代管理模式，快速适应市场，主动应对变化。"
+    },
+    {
+      "title": "先锋行动",
+      "text": "敢于不同的思考、不同的行动，脱颖而出，引领市场。"
+    },
+    {
+      "title": "创新管理",
+      "text": "运用科技和数字化流程，打造专业、现代、完整的房地产生态系统。"
+    }
+  ],
+  "journey": [
+    "连接人与人",
+    "与客户同行",
+    "甄选优质产品",
+    "发展社区",
+    "塑造未来"
+  ]
 }
 
-const brandI18n = { vi: brandVi, en: brandEn, ru: brandRu }
+const brandI18n = { vi: brandVi, en: brandEn, zh: brandZh }
 
 /** brand luôn trả về nội dung đúng ngôn ngữ đang chọn (getter nên dùng trực tiếp trong template được) */
 export const brand = new Proxy({}, { get: (_, k) => pick(brandI18n)[k] })
@@ -212,6 +254,6 @@ export const brand = new Proxy({}, { get: (_, k) => pick(brandI18n)[k] })
 /** Tên / địa chỉ / khẩu hiệu công ty theo ngôn ngữ */
 export const companyText = (field) => {
   if (locale.value === 'vi') return company[field]
-  const v = company[field + (locale.value === 'en' ? 'En' : 'Ru')]
+  const v = company[field + (locale.value === 'en' ? 'En' : 'Zh')]
   return v || company[field]
 }

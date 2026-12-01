@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <div class="overflow-x-clip">
     <!-- ===== HERO ===== -->
     <section class="relative flex min-h-[78vh] items-end overflow-hidden bg-terra-ink md:min-h-[86vh] md:items-center">
       <picture>
@@ -25,6 +25,9 @@
       </div>
     </section>
 
+    <!-- Mục lục nhanh: đưa mọi thông tin dự án lên ngay đầu trang -->
+    <ProjectQuickNav />
+
     <!-- ===== CON SỐ NỔI BẬT ===== -->
     <section class="border-b border-terra-gold/30 bg-white" data-aos="fade-up">
       <dl class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-terra-gold/30 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -47,7 +50,7 @@
           <div class="mt-8 grid grid-cols-2 gap-4 text-sm">
             <div class="border-l-4 border-terra-gold bg-white p-4 shadow-sm">
               <p class="text-terra-mid">{{ p.ui.unitArea }}</p>
-              <p class="mt-1 font-serif text-xl font-bold text-terra-ink">{{ locale === 'en' ? '32.18 – 73.14 m²' : locale === 'ru' ? '32,18 – 73,14 м²' : '32,18 – 73,14 m²' }}</p>
+              <p class="mt-1 font-serif text-xl font-bold text-terra-ink">{{ locale === 'en' ? '32.18 – 73.14 m²' : locale === 'zh' ? '32.18 – 73.14 m²' : '32,18 – 73,14 m²' }}</p>
             </div>
             <div class="border-l-4 border-terra-gold bg-white p-4 shadow-sm">
               <p class="text-terra-mid">{{ p.ui.developer }}</p>
@@ -195,6 +198,7 @@
               <h3 class="font-serif text-lg font-bold text-terra-ink md:text-xl">{{ item.title }}</h3>
               <p v-if="item.area" class="mt-2 text-sm text-terra-mid">{{ p.ui.area }} <strong class="text-terra-ink">{{ item.area }}</strong></p>
               <p v-if="item.price" class="mt-1 text-sm text-terra-mid">{{ p.ui.price }} <strong class="text-terra-red">{{ item.price }}</strong></p>
+              <UnitPhotos class="mt-3 block" project="CyraEstero" :type="cyraUnitKey(item)" />
               <div class="mt-auto pt-5"><button type="button" class="w-full bg-terra-red px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-terra-red-deep" @click="ask('bang-gia', item.title)">{{ p.ui.getDetailPrice }}</button></div>
             </div>
           </article>
@@ -244,6 +248,8 @@
     </section>
 
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
+    <!-- Pháp lý & chính sách bán hàng -->
+    <ProjectDocs project-code="CyraEstero" />
     <ProjectExtras :project-code="p.code" />
 
     <!-- Tin tức dự án -->
@@ -290,6 +296,9 @@
 </template>
 
 <script setup>
+import UnitPhotos from '@/components/UnitPhotos.vue'
+import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
+import ProjectDocs from '@/components/ProjectDocs.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import axios from 'axios'
 import AOS from 'aos'
@@ -314,7 +323,7 @@ import { trackEvent } from '@/utils/tracking'
 // Dữ liệu dự án theo ngôn ngữ đang chọn
 const p = localize(pBase, cyraesteroI18n)
 const fill = (tpl, name) => tpl.replace('{name}', name)
-// Nhãn loại căn theo ngôn ngữ (VD "1PN+1" -> "1BR+1" / "1 спальня+1")
+// Nhãn loại căn theo ngôn ngữ (VD "1PN+1" -> "1BR+1" / "一居室+1")
 const unitLabel = (u) => u.rooms.split(' – ')[0]
 
 useSeo({
@@ -357,7 +366,7 @@ const typeColor = (t) => TYPE_COLORS[t.split(' ')[0]] || '#ddd'
 const layoutImages = ref([])
 const unitImage = (u) => {
   const m = layoutImages.value.find((x) => (x.caption || x.altText || '').toUpperCase().replace(/\s/g, '').includes(u.code.toUpperCase()))
-  return m ? assetUrl(m.filePath) : ''
+  return m ? assetUrl(m.filePath) : u.image || ''
 }
 
 const isMobile = ref(false)
@@ -388,7 +397,7 @@ const fetchAdminData = async () => {
   ])
   if (prod.status === 'fulfilled') {
     const list = prod.value.data?.data || []
-    // Trang EN/RU chỉ dùng sản phẩm admin khi tất cả đã có tên dịch
+    // Trang EN/ZH chỉ dùng sản phẩm admin khi tất cả đã có tên dịch
     if (list.length && list.every((it) => hasTx(it, ['title']))) dynamicProducts.value = list.map((it) => ({ key: String(it.id), title: tx(it, 'title'), area: tx(it, 'areaOrTier'), price: tx(it, 'price'), image: it.imagePath ? assetUrl(it.imagePath) : p.products[0].image, imageAlt: locale.value === 'vi' ? it.imageAlt : '' }))
   }
   if (gal.status === 'fulfilled') {
@@ -406,6 +415,17 @@ onMounted(async () => {
   setTimeout(() => AOS.refresh(), 100)
 })
 onBeforeUnmount(() => window.removeEventListener('resize', onResize))
+// Loại căn của thẻ sản phẩm (kể cả sản phẩm admin nhập) -> bộ ảnh layout tương ứng
+const cyraUnitKey = (item) => {
+  if (['studio', '1pn', '2pn', '2pn1', '3pn'].includes(item.key)) return item.key
+  const t = String(item.title || '').toLowerCase().replace(/\s/g, '')
+  if (t.includes('studio')) return 'studio'
+  if (/2(pn|br)\+1|两居室\+1/.test(t)) return '2pn1'
+  if (/1(pn|br)|一居/.test(t)) return '1pn'
+  if (/2(pn|br)|两居/.test(t)) return '2pn'
+  if (/3(pn|br)|三居/.test(t)) return '3pn'
+  return ''
+}
 </script>
 
 <style scoped>

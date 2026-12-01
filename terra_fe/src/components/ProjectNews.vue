@@ -44,7 +44,7 @@ const posts = ref([])
 onMounted(async () => {
   try {
     const res = await axios.get(`${API_BASE}/public/news/project/${props.projectCode}`)
-    // Trang EN/RU chỉ hiện bài đã có bản dịch; lấy 3 bài mới nhất cho gọn
+    // Trang EN/ZH chỉ hiện bài đã có bản dịch; lấy 3 bài mới nhất cho gọn
     posts.value = (res.data?.data || []).filter((p) => hasTx(p, ['title'])).slice(0, 3)
   } catch (err) {
     posts.value = []

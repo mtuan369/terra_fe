@@ -4,38 +4,45 @@ export const oceanresort = {
   tagline: 'Tổ hợp nghỉ dưỡng biển sang trọng bậc nhất Nhơn Hội',
   heroLine: 'Biệt thự biển 5 sao giữa thiên đường nghỉ dưỡng',
   intro:
-    'The Ocean Resort Quy Nhơn tọa lạc trên bãi biển đẹp nhất Nhơn Hội, phân khu The Ocean Villas có quy mô gần 22ha với 290 căn biệt thự biển sang trọng. Dự án được quản lý vận hành bởi thương hiệu Fusion, mang đến trải nghiệm nghỉ dưỡng đẳng cấp 5 sao.',
+    'The Ocean Resort Quy Nhơn là tổ hợp nghỉ dưỡng bên bờ biển nguyên sơ Nhơn Hội do VinaLiving (thành viên VinaCapital) phát triển, quy mô 21,96ha gồm 290 biệt thự nghỉ dưỡng, 80 căn hộ khách sạn The Suites và 8 shophouse. Dự án đã hoàn thiện, sẵn sàng khai thác, do Fusion quản lý vận hành theo tiêu chuẩn 5 sao.',
   facts: [
-    { value: '22 ha', label: 'quy mô dự án' },
-    { value: '290', label: 'biệt thự biển' },
-    { value: '5 sao', label: 'tiêu chuẩn nghỉ dưỡng' },
-    { value: '30+', label: 'tiện ích nội khu' }
+    { value: '21,96 ha', label: 'quy mô dự án' },
+    { value: '290', label: 'biệt thự nghỉ dưỡng' },
+    { value: '6', label: 'dòng biệt thự 2 – 4PN' },
+    { value: '5 sao', label: 'vận hành bởi Fusion' }
   ],
   overview: [
     ['Tên dự án', 'The Ocean Resort Quy Nhơn (The Ocean Villas)'],
     ['Vị trí', 'Bãi biển Nhơn Lý - Cát Tiến, Khu kinh tế Nhơn Hội, Gia Lai'],
-    ['Chủ đầu tư', 'Tập đoàn Fusion'],
-    ['Quy mô', 'Gần 22ha, 290 căn biệt thự biển'],
-    ['Loại hình', 'Biệt thự nghỉ dưỡng 2PN, 3PN, 4PN'],
-    ['Diện tích đất', 'Từ 225m²'],
+    ['Đơn vị phát triển', 'VinaLiving – thành viên Tập đoàn VinaCapital'],
+    ['Quản lý vận hành', 'Fusion – tiêu chuẩn cao cấp 5 sao'],
+    ['Quy mô', '21,96ha, mật độ xây dựng 22%: 290 biệt thự, 80 căn hộ khách sạn (The Suites), 8 shophouse'],
+    ['Loại hình', '6 dòng biệt thự: Courtyard, Courtyard Pool (2PN), Garden, Garden Pool, Deluxe Pool (3PN), Beachfront (4PN)'],
+    ['Diện tích đất', '225 m² – 600 m²'],
+    ['Tình trạng', 'Đã hoàn thiện, sẵn sàng đưa vào khai thác'],
     ['Pháp lý', 'Sổ hồng lâu dài'],
     ['Giá tham khảo', 'Từ 8.7 tỷ/căn']
   ],
+  // 6 dòng biệt thự theo web chủ đầu tư theoceanresortquynhon.vn (ảnh: public/images/units/oceanresort/<key>)
   products: [
-    { key: '2pn', title: 'Biệt thự 2 phòng ngủ', area: '225m²', price: 'Từ 8.7 tỷ' },
-    { key: '3pn', title: 'Biệt thự 3 phòng ngủ', area: '300m²', price: 'Liên hệ' },
-    { key: '4pn', title: 'Biệt thự 4 phòng ngủ', area: '450m²', price: 'Liên hệ' }
+    { key: 'courtyard', title: 'Courtyard Villa – 2PN', area: 'Đất 225 m² · sàn 115 m²', price: 'Từ 8.7 tỷ', pdf: '/docs/oceanresort/mat-bang-courtyard-villa-2pn.pdf' },
+    { key: 'courtyard-pool', title: 'Courtyard Pool Villa – 2PN', area: 'Đất 225 m² · sàn 115 m²', price: 'Liên hệ', pdf: '/docs/oceanresort/mat-bang-courtyard-pool-villa-2pn.pdf' },
+    { key: 'garden', title: 'Garden Villa – 3PN', area: 'Đất 240 m² · sàn 176 m²', price: 'Liên hệ', pdf: '/docs/oceanresort/mat-bang-garden-villa-3pn.pdf' },
+    { key: 'garden-pool', title: 'Garden Pool Villa – 3PN', area: 'Đất 240 m² · sàn 176 m²', price: 'Liên hệ', pdf: '/docs/oceanresort/mat-bang-garden-pool-villa-3pn.pdf' },
+    { key: 'deluxe-pool', title: 'Deluxe Pool Villa – 3PN', area: 'Đất 312,5 m² · sàn 226 m²', price: 'Liên hệ', pdf: '/docs/oceanresort/mat-bang-deluxe-pool-villa-3pn.pdf' },
+    { key: 'beachfront', title: 'Beachfront Villa – 4PN', area: 'Đất 564 – 600 m² · sàn 336 m²', price: 'Liên hệ', pdf: '/docs/oceanresort/mat-bang-beachfront-villa-4pn.pdf' }
   ],
-  productOptions: ['Biệt thự 2PN', 'Biệt thự 3PN', 'Biệt thự 4PN'],
+  productOptions: ['Courtyard Villa 2PN', 'Courtyard Pool Villa 2PN', 'Garden Villa 3PN', 'Garden Pool Villa 3PN', 'Deluxe Pool Villa 3PN', 'Beachfront Villa 4PN'],
   location: {
     lead:
       'The Ocean Resort Quy Nhơn tọa lạc trên bãi biển Nhơn Lý - Cát Tiến, một trong những bãi biển đẹp nhất Việt Nam, thuộc Khu kinh tế Nhơn Hội. Dự án kết nối thuận tiện đến sân bay Phù Cát, trung tâm Quy Nhơn và các điểm du lịch nổi tiếng.',
     streets: ['Nhơn Lý', 'Cát Tiến', 'Khu kinh tế Nhơn Hội'],
     distances: [
-      { place: 'Bãi biển Nhơn Lý', time: 'Ngay trước dự án' },
-      { place: 'Khu du lịch Phương Mai', time: '5 phút' },
-      { place: 'Trung tâm Quy Nhơn', time: '20 phút' },
-      { place: 'Sân bay Phù Cát', time: '30 phút' }
+      { place: 'Bãi biển Nhơn Lý – Cát Tiến', time: 'Ngay trước dự án' },
+      { place: 'Chùa Ông Núi, sân golf', time: '5 phút' },
+      { place: 'Bãi biển Kỳ Co', time: '10 phút' },
+      { place: 'Trung tâm Quy Nhơn', time: '25 phút' },
+      { place: 'Sân bay Phù Cát', time: '25 phút' }
     ],
     advantages: [
       { title: 'Bãi biển đẹp nhất', text: 'Tọa lạc trên bãi biển Nhơn Lý - Cát Tiến hoang sơ, nước trong xanh.' },
@@ -68,21 +75,22 @@ export const oceanresort = {
   },
   faq: [
     { q: 'The Ocean Resort ở đâu?', a: 'Dự án tọa lạc tại bãi biển Nhơn Lý - Cát Tiến, Khu kinh tế Nhơn Hội, Gia Lai.' },
-    { q: 'Dự án có loại sản phẩm nào?', a: 'Biệt thự biển 2PN, 3PN, 4PN với diện tích đất từ 225m².' },
-    { q: 'Chủ đầu tư là ai?', a: 'Dự án do Tập đoàn Fusion phát triển và quản lý vận hành.' },
+    { q: 'Dự án có loại sản phẩm nào?', a: '6 dòng biệt thự: Courtyard Villa và Courtyard Pool Villa 2PN (đất 225 m²), Garden Villa và Garden Pool Villa 3PN (240 m²), Deluxe Pool Villa 3PN (312,5 m²), Beachfront Villa 4PN (564 – 600 m²). Ngoài ra có 80 căn hộ khách sạn The Suites.' },
+    { q: 'Chủ đầu tư là ai?', a: 'Dự án do VinaLiving (thành viên Tập đoàn VinaCapital) phát triển, Fusion quản lý vận hành theo tiêu chuẩn 5 sao.' },
     { q: 'Giá bán tham khảo?', a: 'Giá từ 8.7 tỷ/căn cho biệt thự 2PN. Liên hệ để nhận bảng giá chi tiết.' }
   ],
   // Chữ giao diện riêng của trang
   ui: {
     seoTitle: 'The Ocean Resort Quy Nhơn – Biệt thự biển 5 sao | Terra Việt Land',
-    seoDesc: 'The Ocean Resort Quy Nhơn: 22ha, 290 biệt thự biển, quản lý Fusion. Xem bảng giá và đăng ký tư vấn.',
+    seoDesc: 'The Ocean Resort Quy Nhơn của VinaLiving: 21,96ha, 290 biệt thự biển 2–4PN, vận hành Fusion 5 sao. Xem mặt bằng, ảnh từng dòng biệt thự và bảng giá.',
     heroAlt: 'Phối cảnh The Ocean Resort Quy Nhơn',
     ctaPrice: 'Nhận bảng giá tham khảo',
     galleryTitle: 'Thư viện hình ảnh',
     gallerySub: 'Khám phá không gian nghỉ dưỡng đẳng cấp 5 sao tại The Ocean Resort.',
     gallery: ['Phối cảnh The Ocean Resort'],
-    priceTitle: 'Bảng giá tham khảo The Ocean Resort',
-    area: 'Diện tích đất',
+    priceTitle: 'Các dòng biệt thự The Ocean Resort',
+    area: 'Diện tích',
+    plan: 'Tải mặt bằng (PDF)',
     priceFrom: 'Giá tham khảo từ',
     getDetailPrice: 'Nhận bảng giá chi tiết',
     overviewTitle: 'Tổng quan dự án',
@@ -100,33 +108,39 @@ export const oceanresortI18n = {
     tagline: 'The most luxurious beach resort complex in Nhon Hoi',
     heroLine: '5-star beach villas in a resort paradise',
     intro:
-      'The Ocean Resort Quy Nhon sits on the most beautiful beach in Nhon Hoi. The Ocean Villas sub-zone covers nearly 22 ha with 290 luxury beach villas, operated by the Fusion brand for a true 5-star resort experience.',
-    facts: [{ label: 'project area' }, { label: 'beach villas' }, { value: '5-star', label: 'resort standard' }, { label: 'on-site amenities' }],
+      'The Ocean Resort Quy Nhon is a beachfront resort complex on unspoiled Nhon Hoi beach, developed by VinaLiving (a VinaCapital member). Its 21.96 ha include 290 resort villas, 80 hotel apartments (The Suites) and 8 shophouses. Completed and ready for operation, it is managed by Fusion to 5-star standards.',
+    facts: [{ value: '21.96 ha', label: 'project area' }, { label: 'resort villas' }, { label: 'villa types, 2 – 4BR' }, { value: '5-star', label: 'operated by Fusion' }],
     overview: [
       ['Project name', 'The Ocean Resort Quy Nhon (The Ocean Villas)'],
       ['Location', 'Nhon Ly - Cat Tien beach, Nhon Hoi Economic Zone, Gia Lai'],
-      ['Developer', 'Fusion Group'],
-      ['Scale', 'Nearly 22 ha, 290 beach villas'],
-      ['Type', '2, 3 and 4-bedroom resort villas'],
-      ['Land area', 'From 225 m²'],
+      ['Developer', 'VinaLiving – a member of VinaCapital'],
+      ['Operator', 'Fusion – 5-star standard'],
+      ['Scale', '21.96 ha, 22% density: 290 villas, 80 hotel apartments (The Suites), 8 shophouses'],
+      ['Type', '6 villa types: Courtyard, Courtyard Pool (2BR), Garden, Garden Pool, Deluxe Pool (3BR), Beachfront (4BR)'],
+      ['Land area', '225 m² – 600 m²'],
+      ['Status', 'Completed, ready for operation'],
       ['Legal status', 'Long-term pink book (title certificate)'],
       ['Reference price', 'From VND 8.7bn per villa']
     ],
     products: [
-      { title: '2-bedroom villa', price: 'From VND 8.7bn' },
-      { title: '3-bedroom villa', price: 'On request' },
-      { title: '4-bedroom villa', price: 'On request' }
+      { title: 'Courtyard Villa – 2BR', area: 'Land 225 m² · floor 115 m²', price: 'From VND 8.7bn' },
+      { title: 'Courtyard Pool Villa – 2BR', area: 'Land 225 m² · floor 115 m²', price: 'On request' },
+      { title: 'Garden Villa – 3BR', area: 'Land 240 m² · floor 176 m²', price: 'On request' },
+      { title: 'Garden Pool Villa – 3BR', area: 'Land 240 m² · floor 176 m²', price: 'On request' },
+      { title: 'Deluxe Pool Villa – 3BR', area: 'Land 312.5 m² · floor 226 m²', price: 'On request' },
+      { title: 'Beachfront Villa – 4BR', area: 'Land 564 – 600 m² · floor 336 m²', price: 'On request' }
     ],
-    productOptions: ['2-bedroom villa', '3-bedroom villa', '4-bedroom villa'],
+    productOptions: ['Courtyard Villa 2BR', 'Courtyard Pool Villa 2BR', 'Garden Villa 3BR', 'Garden Pool Villa 3BR', 'Deluxe Pool Villa 3BR', 'Beachfront Villa 4BR'],
     location: {
       lead:
         'The Ocean Resort Quy Nhon lies on Nhon Ly - Cat Tien beach, one of the most beautiful beaches in Vietnam, in the Nhon Hoi Economic Zone, with easy access to Phu Cat Airport, central Quy Nhon and famous attractions.',
       streets: ['Nhon Ly', 'Cat Tien', 'Nhon Hoi Economic Zone'],
       distances: [
-        { place: 'Nhon Ly beach', time: 'Right in front' },
-        { place: 'Phuong Mai tourist area', time: '5 min' },
-        { place: 'Quy Nhon city centre', time: '20 min' },
-        { place: 'Phu Cat Airport', time: '30 min' }
+        { place: 'Nhon Ly – Cat Tien beach', time: 'Right in front' },
+        { place: 'Ong Nui Pagoda, golf course', time: '5 min' },
+        { place: 'Ky Co beach', time: '10 min' },
+        { place: 'Quy Nhon city centre', time: '25 min' },
+        { place: 'Phu Cat Airport', time: '25 min' }
       ],
       advantages: [
         { title: 'The most beautiful beach', text: 'On the unspoiled Nhon Ly - Cat Tien beach with crystal-clear water.' },
@@ -142,20 +156,21 @@ export const oceanresortI18n = {
     },
     faq: [
       { q: 'Where is The Ocean Resort?', a: 'The project is on Nhon Ly - Cat Tien beach, Nhon Hoi Economic Zone, Gia Lai.' },
-      { q: 'What products are available?', a: '2, 3 and 4-bedroom beach villas with land from 225 m².' },
-      { q: 'Who is the developer?', a: 'The project is developed and operated by Fusion Group.' },
+      { q: 'What products are available?', a: '6 villa types: Courtyard and Courtyard Pool Villa 2BR (225 m² land), Garden and Garden Pool Villa 3BR (240 m²), Deluxe Pool Villa 3BR (312.5 m²) and Beachfront Villa 4BR (564 – 600 m²), plus 80 hotel apartments (The Suites).' },
+      { q: 'Who is the developer?', a: 'Developed by VinaLiving (a VinaCapital member) and operated by Fusion to 5-star standards.' },
       { q: 'What is the reference price?', a: 'From VND 8.7 billion for a 2-bedroom villa. Contact us for the detailed price list.' }
     ],
     ui: {
       seoTitle: 'The Ocean Resort Quy Nhon – 5-Star Beach Villas | Terra Viet Land',
-      seoDesc: 'The Ocean Resort Quy Nhon, Vietnam: 22 ha, 290 beach villas operated by Fusion. See prices and get advice.',
+      seoDesc: 'The Ocean Resort Quy Nhon by VinaLiving: 21.96 ha, 290 beach villas (2–4BR) operated by Fusion. Floor plans, photos of every villa type and prices.',
       heroAlt: 'The Ocean Resort Quy Nhon perspective',
       ctaPrice: 'Get reference price list',
       galleryTitle: 'Image gallery',
       gallerySub: 'Discover the 5-star resort spaces of The Ocean Resort.',
       gallery: ['The Ocean Resort perspective'],
-      priceTitle: 'The Ocean Resort reference price list',
-      area: 'Land area',
+      priceTitle: 'The Ocean Resort villa types',
+      area: 'Area',
+      plan: 'Download floor plan (PDF)',
       priceFrom: 'Reference price',
       getDetailPrice: 'Get detailed price list',
       overviewTitle: 'Project overview',
@@ -165,74 +180,220 @@ export const oceanresortI18n = {
       hotline: 'Support hotline:'
     }
   },
-  ru: {
-    name: 'The Ocean Resort Quy Nhon',
-    tagline: 'Самый роскошный курортный комплекс на полуострове Нёнхой',
-    heroLine: 'Пляжные виллы 5* в курортном раю',
-    intro:
-      'The Ocean Resort Quy Nhon расположен на самом красивом пляже Нёнхоя. Зона The Ocean Villas площадью около 22 га включает 290 роскошных вилл на берегу моря под управлением бренда Fusion – отдых уровня 5 звёзд.',
-    facts: [{ label: 'площадь проекта' }, { label: 'вилл у моря' }, { value: '5*', label: 'стандарт курорта' }, { label: 'объектов инфраструктуры' }],
-    overview: [
-      ['Название', 'The Ocean Resort Quy Nhon (The Ocean Villas)'],
-      ['Расположение', 'Пляж Нёнли - Каттьен, экономическая зона Нёнхой, провинция Зялай'],
-      ['Застройщик', 'Fusion Group'],
-      ['Масштаб', 'Около 22 га, 290 вилл у моря'],
-      ['Тип', 'Курортные виллы с 2, 3 и 4 спальнями'],
-      ['Площадь участка', 'от 225 м²'],
-      ['Юридический статус', 'Долгосрочная собственность («розовая книга»)'],
-      ['Ориентировочная цена', 'от 8,7 млрд донгов за виллу']
+  zh: {
+    "name": "The Ocean Resort 归仁",
+    "tagline": "仁会最奢华的海滨度假综合体",
+    "heroLine": "度假天堂中的五星级海滨别墅",
+    "intro": "The Ocean Resort 归仁是由 VinaLiving（VinaCapital 成员）开发、位于仁会原生态海滩的度假综合体，占地21.96公顷，包括290栋度假别墅、80套酒店公寓（The Suites）和8间商铺。项目已竣工并投入运营，由 Fusion 按五星级标准管理。",
+    "facts": [
+      {
+        "value": "21.96 公顷",
+        "label": "项目面积"
+      },
+      {
+        "label": "度假别墅"
+      },
+      {
+        "label": "种别墅类型（2–4居）"
+      },
+      {
+        "value": "五星级",
+        "label": "Fusion 运营"
+      }
     ],
-    products: [
-      { title: 'Вилла с 2 спальнями', price: 'от 8,7 млрд донгов' },
-      { title: 'Вилла с 3 спальнями', price: 'По запросу' },
-      { title: 'Вилла с 4 спальнями', price: 'По запросу' }
-    ],
-    productOptions: ['Вилла с 2 спальнями', 'Вилла с 3 спальнями', 'Вилла с 4 спальнями'],
-    location: {
-      lead:
-        'The Ocean Resort Quy Nhon находится на пляже Нёнли - Каттьен, одном из самых красивых во Вьетнаме, в экономической зоне Нёнхой. Удобная дорога до аэропорта Фукат, центра Куинёна и известных достопримечательностей.',
-      streets: ['Нёнли', 'Каттьен', 'Экономическая зона Нёнхой'],
-      distances: [
-        { place: 'Пляж Нёнли', time: 'Прямо перед комплексом' },
-        { place: 'Туристическая зона Фыонгмай', time: '5 мин' },
-        { place: 'Центр Куинёна', time: '20 мин' },
-        { place: 'Аэропорт Фукат', time: '30 мин' }
+    "overview": [
+      [
+        "项目名称",
+        "The Ocean Resort 归仁（The Ocean Villas）"
       ],
-      advantages: [
-        { title: 'Лучший пляж', text: 'Нетронутый пляж Нёнли - Каттьен с кристально чистой водой.' },
-        { title: 'Продуманное планирование', text: 'Экономическая зона Нёнхой с готовой инфраструктурой и большим потенциалом.' },
-        { title: 'Бренд Fusion', text: 'Управление международным курортным брендом 5* Fusion.' },
-        { title: 'Инфраструктура премиум-класса', text: 'Более 30 объектов: спа, рестораны, бассейны, пляжный клуб и многое другое.' },
-        { title: 'Инвестиционная возможность', text: 'Туризм в Куинёне растёт, спрос на премиальный отдых увеличивается.' }
+      [
+        "位置",
+        "嘉莱省仁会经济区仁里 – 吉先海滩"
+      ],
+      [
+        "开发商",
+        "VinaLiving – VinaCapital 集团成员"
+      ],
+      [
+        "运营管理",
+        "Fusion – 五星级标准"
+      ],
+      [
+        "规模",
+        "21.96公顷，建筑密度22%：290栋别墅、80套酒店公寓（The Suites）、8间商铺"
+      ],
+      [
+        "类型",
+        "6种别墅：Courtyard、Courtyard Pool（2居）、Garden、Garden Pool、Deluxe Pool（3居）、Beachfront（4居）"
+      ],
+      [
+        "土地面积",
+        "225 m² – 600 m²"
+      ],
+      [
+        "现状",
+        "已竣工，可投入运营"
+      ],
+      [
+        "法律状况",
+        "长期粉红本（产权证）"
+      ],
+      [
+        "参考价格",
+        "每栋87亿越南盾起"
+      ]
+    ],
+    "products": [
+      {
+        "title": "Courtyard Villa – 两居",
+        "area": "土地 225 m² · 建筑 115 m²",
+        "price": "87亿越南盾起"
+      },
+      {
+        "title": "Courtyard Pool Villa – 两居",
+        "area": "土地 225 m² · 建筑 115 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "Garden Villa – 三居",
+        "area": "土地 240 m² · 建筑 176 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "Garden Pool Villa – 三居",
+        "area": "土地 240 m² · 建筑 176 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "Deluxe Pool Villa – 三居",
+        "area": "土地 312.5 m² · 建筑 226 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "Beachfront Villa – 四居",
+        "area": "土地 564 – 600 m² · 建筑 336 m²",
+        "price": "请咨询"
+      }
+    ],
+    "productOptions": [
+      "Courtyard Villa 两居",
+      "Courtyard Pool Villa 两居",
+      "Garden Villa 三居",
+      "Garden Pool Villa 三居",
+      "Deluxe Pool Villa 三居",
+      "Beachfront Villa 四居"
+    ],
+    "location": {
+      "lead": "The Ocean Resort 归仁位于越南最美海滩之一的仁里 – 吉先海滩，地处仁会经济区，可便捷前往符吉机场、归仁市中心及著名景点。",
+      "streets": [
+        "仁里",
+        "吉先",
+        "仁会经济区"
+      ],
+      "distances": [
+        {
+          "place": "仁里 – 吉先海滩",
+          "time": "就在门前"
+        },
+        {
+          "place": "翁山寺、高尔夫球场",
+          "time": "5分钟"
+        },
+        {
+          "place": "奇谷海滩",
+          "time": "10分钟"
+        },
+        {
+          "place": "归仁市中心",
+          "time": "25分钟"
+        },
+        {
+          "place": "符吉机场",
+          "time": "25分钟"
+        }
+      ],
+      "advantages": [
+        {
+          "title": "最美海滩",
+          "text": "坐落于原生态的仁里 – 吉先海滩，海水清澈见底。"
+        },
+        {
+          "title": "规划完善",
+          "text": "仁会经济区基础设施完备，发展潜力巨大。"
+        },
+        {
+          "title": "Fusion 品牌",
+          "text": "由国际五星级度假品牌 Fusion 运营。"
+        },
+        {
+          "title": "高端配套",
+          "text": "超过30项内部配套：水疗、餐厅、泳池、海滩俱乐部等。"
+        },
+        {
+          "title": "投资机会",
+          "text": "归仁旅游业蓬勃发展，高端度假需求持续上升。"
+        }
       ]
     },
-    amenities: {
-      inside: ['Собственный бассейн у каждой виллы', 'Спа премиум-класса', 'Ресторан 5*', 'Пляжный клуб', 'Тренажёрный зал', 'Детская площадка', 'Тропический парк', 'Прогулочная набережная', 'Бар', 'Услуги управления арендой'],
-      outside: ['Пляж Нёнли', 'Туристическая зона Фыонгмай', 'Эо Зо', 'Ки Ко', 'Центр Куинёна']
+    "amenities": {
+      "inside": [
+        "每栋别墅配私人泳池",
+        "高端水疗",
+        "五星级餐厅",
+        "海滩俱乐部",
+        "健身房",
+        "儿童游乐区",
+        "热带公园",
+        "海滨步道",
+        "酒吧",
+        "租赁托管服务"
+      ],
+      "outside": [
+        "仁里海滩",
+        "凤梅旅游区",
+        "风口",
+        "奇谷",
+        "归仁市中心"
+      ]
     },
-    faq: [
-      { q: 'Где находится The Ocean Resort?', a: 'Проект расположен на пляже Нёнли - Каттьен, экономическая зона Нёнхой, провинция Зялай.' },
-      { q: 'Какие объекты есть в проекте?', a: 'Виллы у моря с 2, 3 и 4 спальнями, площадь участка от 225 м².' },
-      { q: 'Кто застройщик?', a: 'Проект разрабатывает и управляет им Fusion Group.' },
-      { q: 'Какая ориентировочная цена?', a: 'От 8,7 млрд донгов за виллу с 2 спальнями. Свяжитесь с нами, чтобы получить подробный прайс.' }
+    "faq": [
+      {
+        "q": "The Ocean Resort 在哪里？",
+        "a": "项目位于嘉莱省仁会经济区仁里 – 吉先海滩。"
+      },
+      {
+        "q": "有哪些产品？",
+        "a": "6种别墅：Courtyard 与 Courtyard Pool Villa 两居（土地225 m²）、Garden 与 Garden Pool Villa 三居（240 m²）、Deluxe Pool Villa 三居（312.5 m²）、Beachfront Villa 四居（564 – 600 m²），另有80套酒店公寓 The Suites。"
+      },
+      {
+        "q": "开发商是谁？",
+        "a": "项目由 VinaLiving（VinaCapital 成员）开发，Fusion 按五星级标准运营管理。"
+      },
+      {
+        "q": "参考价格是多少？",
+        "a": "两居室别墅87亿越南盾起。请联系我们获取详细价格表。"
+      }
     ],
-    ui: {
-      seoTitle: 'The Ocean Resort Куинён – пляжные виллы 5* | Terra Viet Land',
-      seoDesc: 'The Ocean Resort, Куинён (Вьетнам): 22 га, 290 вилл у моря под управлением Fusion. Цены и консультация.',
-      heroAlt: 'Визуализация The Ocean Resort Quy Nhon',
-      ctaPrice: 'Получить ориентировочный прайс',
-      galleryTitle: 'Фотогалерея',
-      gallerySub: 'Курортные пространства уровня 5* в The Ocean Resort.',
-      gallery: ['Визуализация The Ocean Resort'],
-      priceTitle: 'Ориентировочные цены The Ocean Resort',
-      area: 'Площадь участка',
-      priceFrom: 'Цена',
-      getDetailPrice: 'Получить подробный прайс',
-      overviewTitle: 'Обзор проекта',
-      faqTitle: 'Вопросы о проекте',
-      formTitle: 'Получить прайс',
-      formSub: 'Оставьте контакты, и специалист пришлёт актуальный прайс и условия продажи.',
-      hotline: 'Горячая линия:'
+    "ui": {
+      "seoTitle": "The Ocean Resort 归仁 – 五星级海滨别墅 | Terra Viet Land",
+      "seoDesc": "VinaLiving 开发的 The Ocean Resort 归仁：21.96公顷，290栋海滨别墅（2–4居），Fusion 五星级运营。平面图、各类别墅实景图及价格。",
+      "heroAlt": "The Ocean Resort 归仁效果图",
+      "ctaPrice": "获取参考价格表",
+      "galleryTitle": "图片集",
+      "gallerySub": "探索 The Ocean Resort 的五星级度假空间。",
+      "gallery": [
+        "The Ocean Resort 效果图"
+      ],
+      "priceTitle": "The Ocean Resort 别墅类型",
+      "area": "面积",
+      "priceFrom": "参考价格",
+      "getDetailPrice": "获取详细价格表",
+      "overviewTitle": "项目概况",
+      "faqTitle": "项目常见问题",
+      "formTitle": "获取价格表",
+      "formSub": "留下您的联系方式，顾问将为您发送最新价格表和销售政策。",
+      "hotline": "咨询热线：",
+      "plan": "下载平面图（PDF）"
     }
   }
 }

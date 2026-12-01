@@ -58,6 +58,7 @@
 
       <p class="text-xs leading-relaxed" :class="dark ? 'text-terra-gray' : 'text-terra-mid'">
         {{ t('form.privacy') }}
+        <router-link :to="lp('/chinh-sach-bao-mat')" class="underline underline-offset-2 hover:text-terra-red" target="_blank">{{ t('footer.privacy') }}</router-link>
       </p>
     </form>
   </div>
@@ -73,8 +74,9 @@ import { thesailing, thesailingI18n } from '@/data/thesailing'
 import { oceanresort, oceanresortI18n } from '@/data/oceanresort'
 import { altara, altaraI18n } from '@/data/altara'
 import { cyraestero, cyraesteroI18n } from '@/data/cyraestero'
-import { locale, localize, t } from '@/i18n'
+import { locale, localize, lp, t } from '@/i18n'
 import { registerLead } from '@/utils/api'
+import { markSubmitted } from '@/utils/leadStatus'
 import { isValidPhone, normalizePhone } from '@/utils/phone'
 import { attributionNote, trackEvent } from '@/utils/tracking'
 
@@ -192,6 +194,7 @@ const submit = async () => {
     const evt = { project: projectCode.value, interest: form.interest || 'none', source: props.source }
     trackEvent('Submit_Consultation', evt) // tên sự kiện theo file yêu cầu đo lường
     trackEvent('generate_lead', evt) // sự kiện chuẩn GA4 / Meta "Lead"
+    markSubmitted() // không hiện lại bảng đăng ký tự bật lên
     status.value = 'success'
     emit('success')
   } catch (err) {

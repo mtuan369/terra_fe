@@ -9,8 +9,9 @@
             <button ref="closeBtn" type="button" class="absolute right-3 top-3 rounded-full p-2 text-terra-mid hover:bg-terra-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-terra-red" :aria-label="t('common.close')" @click="closeLead">
               <BrandIcon name="close" :size="22" />
             </button>
-            <h2 id="lead-modal-title" class="pr-8 font-serif text-2xl font-black text-terra-ink">{{ t('modal.title') }}</h2>
-            <p class="mb-6 mt-2 text-sm text-terra-mid">{{ t('modal.sub') }}</p>
+            <p v-if="state.kicker" class="mb-2 inline-block rounded-full bg-terra-red/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-terra-red">{{ state.kicker }}</p>
+            <h2 id="lead-modal-title" class="pr-8 font-serif text-2xl font-black text-terra-ink">{{ state.title || t('modal.title') }}</h2>
+            <p class="mb-6 mt-2 text-sm text-terra-mid">{{ state.sub || t('modal.sub') }}</p>
             <LeadForm :key="formKey" :project="state.project" :preset-interest="state.interest" :source="state.source || 'modal'" @success="onSuccess" />
           </div>
         </Transition>

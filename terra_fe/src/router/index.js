@@ -2,13 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { captureAttribution, trackEvent } from '@/utils/tracking'
 import { LOCALES, localizePath, setLocale, switchPath } from '@/i18n'
+import { clearAdminToken, isTokenValid } from '@/utils/adminApi'
 
 const AdminLogin = () => import('../views/AdminLogin.vue')
 const AdminLayout = () => import('../views/admin/AdminLayout.vue')
 
 const admin = (path, name, component, title, subtitle = '') => ({ path, name, component, meta: { title, subtitle } })
 
-// Trang công khai (đường dẫn tiếng Việt). Mỗi trang được tạo thêm bản /en/... và /ru/... tự động.
+// Trang công khai (đường dẫn tiếng Việt). Mỗi trang được tạo thêm bản /en/... và /zh/... tự động.
 const publicRoutes = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/du-an', name: 'project-list', component: () => import('../views/ProjectListView.vue') },
@@ -21,7 +22,11 @@ const publicRoutes = [
   { path: '/altara-residences', name: 'altara', component: () => import('../views/AltaraResidences.vue') },
   { path: '/cyra-estero', name: 'cyra-estero', component: () => import('../views/CyraEstero.vue') },
   { path: '/tin-tuc', name: 'news-list', component: () => import('../views/NewsView.vue') },
-  { path: '/tin-tuc/:slug', name: 'news-detail', component: () => import('../views/NewsDetail.vue') }
+  { path: '/tin-tuc/:slug', name: 'news-detail', component: () => import('../views/NewsDetail.vue') },
+  // Trang pháp lý ở chân trang
+  { path: '/chinh-sach-bao-mat', name: 'privacy', component: () => import('../views/LegalView.vue') },
+  { path: '/dieu-khoan-su-dung', name: 'terms', component: () => import('../views/LegalView.vue') },
+  { path: '/chinh-sach-cookie', name: 'cookies', component: () => import('../views/LegalView.vue') }
 ]
 
 const localizedRoutes = LOCALES.flatMap(({ code }) =>
@@ -57,25 +62,29 @@ const router = createRouter({
         admin('categories', 'admin-categories', () => import('../views/admin/CategoriesView.vue'), 'Danh mục tin tức', 'Mục mẹ và mục con'),
         admin('seo', 'admin-seo', () => import('../views/admin/SeoView.vue'), 'Quản lý SEO', 'Chấm điểm từng trang và đề xuất cải thiện'),
         admin('reports', 'admin-reports', () => import('../views/admin/ReportsView.vue'), 'Thống kê & Báo cáo', 'Chuyển đổi khách hàng và chỉ số Google'),
+        admin('trash', 'admin-trash', () => import('../views/admin/TrashView.vue'), 'Thùng rác', 'Khôi phục bài viết, sản phẩm, khách hàng, ảnh đã xóa (lưu 30 ngày)'),
         admin('settings', 'admin-settings', () => import('../views/admin/SettingsView.vue'), 'Cài đặt hệ thống', 'Liên hệ, mã đo lường, email nhận thông báo')
       ]
     },
 
     { path: '/en/:pathMatch(.*)*', name: 'not-found-en', component: () => import('../views/NotFound.vue'), meta: { lang: 'en' } },
-    { path: '/ru/:pathMatch(.*)*', name: 'not-found-ru', component: () => import('../views/NotFound.vue'), meta: { lang: 'ru' } },
+    // Trang tiếng Nga đã bỏ (11/2026): đưa link cũ /ru/... sang bản tiếng Trung
+    { path: '/ru/:pathMatch(.*)*', redirect: (to) => '/zh/' + [].concat(to.params.pathMatch || []).join('/') },
+    { path: '/zh/:pathMatch(.*)*', name: 'not-found-zh', component: () => import('../views/NotFound.vue'), meta: { lang: 'zh' } },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFound.vue'), meta: { lang: 'vi' } }
   ],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
+    if (to.hash) return { el: to.hash, top: window.innerWidth >= 768 ? 175 : 150, behavior: 'smooth' }
     return { top: 0 }
   }
 })
 
 router.beforeEach((to) => {
-  // Ngôn ngữ theo đường dẫn: /en/... = English, /ru/... = Русский, còn lại = Tiếng Việt (trang quản trị luôn tiếng Việt)
+  // Ngôn ngữ theo đường dẫn: /en/... = English, /zh/... = 中文, còn lại = Tiếng Việt (trang quản trị luôn tiếng Việt)
   setLocale(to.meta.lang || 'vi')
-  const isAuthenticated = !!localStorage.getItem('admin_token')
+  const isAuthenticated = isTokenValid()
+  if (!isAuthenticated && localStorage.getItem('admin_token')) clearAdminToken()
   if (to.matched.some((r) => r.meta.requiresAuth) && !isAuthenticated) return '/admin'
   if (to.name === 'admin-login' && isAuthenticated) return '/admin/dashboard'
   return true

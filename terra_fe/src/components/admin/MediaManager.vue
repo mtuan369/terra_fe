@@ -31,7 +31,7 @@
         <BrandIcon name="image" :size="34" class="text-terra-gold" />
         <span class="mt-2 font-bold text-terra-ink">{{ uploading ? `Đang tải lên ${progress}%...` : 'Kéo thả ảnh vào đây hoặc bấm để chọn' }}</span>
         <span class="mt-1 text-xs text-gray-500">Chọn được nhiều ảnh cùng lúc · JPG, PNG, WEBP, GIF, MP4, PDF · tối đa 50MB/tệp · ảnh lớn tự thu nhỏ còn 2000px</span>
-        <input type="file" multiple :accept="category === 'DOCUMENT' ? 'application/pdf' : 'image/*,video/mp4'" class="hidden" :disabled="uploading" @change="onPick" />
+        <input type="file" multiple :accept="['DOCUMENT', 'LEGAL', 'SALES_POLICY'].includes(category) ? 'application/pdf' : 'image/*,video/mp4'" class="hidden" :disabled="uploading" @change="onPick" />
       </label>
     </div>
 

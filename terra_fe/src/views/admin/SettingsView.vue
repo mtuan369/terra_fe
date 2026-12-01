@@ -37,7 +37,7 @@ const groups = [
       { key: 'email', label: 'Email công ty', ph: 'terravietland@gmail.com' },
       { key: 'address', label: 'Địa chỉ', ph: 'Lô 225 Lê Đức Thọ, Phường Quy Nhơn, Gia Lai' },
       { key: 'addressEn', label: 'Địa chỉ (tiếng Anh)', ph: 'Lot 225 Le Duc Tho Street, Quy Nhon Ward, Gia Lai Province, Vietnam', help: 'Hiện ở trang /en. Để trống dùng bản dịch mặc định' },
-      { key: 'addressRu', label: 'Địa chỉ (tiếng Nga)', ph: 'Участок 225, ул. Ле Дык Тхо, район Куинён, провинция Зялай, Вьетнам', help: 'Hiện ở trang /ru. Để trống dùng bản dịch mặc định' },
+      { key: 'addressZh', label: 'Địa chỉ (tiếng Trung)', ph: '越南嘉莱省归仁坊黎德寿街225号', help: 'Hiện ở trang /zh. Để trống dùng bản dịch mặc định' },
       { key: 'facebook', label: 'Facebook', ph: 'https://www.facebook.com/...' },
       { key: 'youtube', label: 'YouTube', ph: 'https://www.youtube.com/@...' },
       { key: 'tiktok', label: 'TikTok', ph: 'https://www.tiktok.com/@...' }

@@ -30,6 +30,11 @@ export default {
     language: 'Language'
   },
   footer: {
+    privacy: "Privacy Policy",
+    terms: "Terms of Use",
+    cookie: "Cookie Policy",
+    cookieSettings: "Cookie settings",
+    legalNav: "Legal information",
     about: 'A distributor of premium real estate in Quy Nhon. We carefully select properties with transparent legal status that offer quality living and long-term investment potential.',
     contact: 'Contact',
     projects: 'Projects we distribute',
@@ -220,5 +225,32 @@ export default {
     registerVisit: 'Book a visit',
     downloadDocs: 'Get project documents',
     disclaimer: 'Information is for reference only and may change according to the developer’s policy.'
+  },
+  legal: {
+    updated: "Last updated:",
+    viOnly: "This page is provided in Vietnamese, which is the official version.",
+    toc: "Contents",
+    breadcrumb: "Breadcrumb"
+  },
+  cookie: {
+    title: "Cookie notice",
+    text: "We use essential cookies to run this website and, with your consent, analytics and advertising cookies to improve your experience. See our",
+    accept: "Accept",
+    decline: "Decline"
+  },
+  cta: {
+    kicker: "Free assistance",
+    title: "Get the {name} price list & advice",
+    sub: "Leave your phone number and a Terra Viet Land consultant will send you the latest price list, sales policy and available units within minutes.",
+    later: "Maybe later"
+  },
+  docs: {
+    title: "Legal documents & sales policy",
+    sub: "The project’s latest legal documents and sales policy published by the developer (in Vietnamese).",
+    legal: "Legal documents",
+    policy: "Sales policy",
+    view: "View document",
+    request: "Request full set",
+    more: "More legal documents"
   }
 }

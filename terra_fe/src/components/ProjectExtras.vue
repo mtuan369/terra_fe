@@ -40,15 +40,15 @@ const documents = ref([])
 const viewer = ref(null)
 const viewerItems = ref([])
 
-// Bài tổng quan theo ngôn ngữ (overviewHtml / overviewHtmlEn / overviewHtmlRu); chưa dịch thì ẩn
+// Bài tổng quan theo ngôn ngữ (overviewHtml / overviewHtmlEn / overviewHtmlZh); chưa dịch thì ẩn
 const overview = computed(() => tx(project.value, 'overviewHtml'))
 const html = computed(() => fixHtmlAssets(sanitizeHtml(overview.value || '')))
-// Tên dự án nhập trong admin có dấu tiếng Việt -> trang EN/RU bỏ dấu (VD "Quy Nhơn" -> "Quy Nhon")
+// Tên dự án nhập trong admin có dấu tiếng Việt -> trang EN/ZH bỏ dấu (VD "Quy Nhơn" -> "Quy Nhon")
 const projectName = computed(() => {
   const n = project.value?.projectName || ''
   return locale.value === 'vi' ? n : n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
 })
-// Tên tài liệu do admin nhập bằng tiếng Việt -> trang EN/RU dùng tên chung "Tải tài liệu 1, 2..."
+// Tên tài liệu do admin nhập bằng tiếng Việt -> trang EN/ZH dùng tên chung "Tải tài liệu 1, 2..."
 const docLabel = (d, i) => (locale.value === 'vi' && d.caption ? d.caption : documents.value.length > 1 ? t('extras.downloadN', { n: i + 1 }) : t('extras.download'))
 
 // SEO nhập trong trang quản trị sẽ ghi đè SEO mặc định của trang dự án

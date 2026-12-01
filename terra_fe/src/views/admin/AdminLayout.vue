@@ -105,6 +105,7 @@ const menu = [
   },
   { to: '/admin/seo', label: 'Quản lý SEO', icon: 'search' },
   { to: '/admin/reports', label: 'Thống kê & Báo cáo', icon: 'chart' },
+  { to: '/admin/trash', label: 'Thùng rác', icon: 'trash' },
   { to: '/admin/settings', label: 'Cài đặt hệ thống', icon: 'settings' }
 ]
 

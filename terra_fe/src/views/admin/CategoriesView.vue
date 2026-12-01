@@ -47,11 +47,11 @@
       </label>
       <label class="block"><span class="lbl">Mô tả</span><textarea v-model="form.description" rows="2" class="field"></textarea></label>
       <div class="space-y-2 rounded-lg border border-terra-gold/40 bg-terra-paper p-3">
-        <p class="text-xs font-bold text-terra-ink">Tên cho trang tiếng Anh / tiếng Nga <span class="font-normal text-gray-500">– để trống thì danh mục không hiện ở ngôn ngữ đó</span></p>
+        <p class="text-xs font-bold text-terra-ink">Tên cho trang tiếng Anh / tiếng Trung <span class="font-normal text-gray-500">– để trống thì danh mục không hiện ở ngôn ngữ đó</span></p>
         <input v-model="form.nameEn" type="text" maxlength="150" placeholder="EN – VD: Market news" class="field" />
         <input v-model="form.descriptionEn" type="text" maxlength="500" placeholder="EN – mô tả (không bắt buộc)" class="field" />
-        <input v-model="form.nameRu" type="text" maxlength="150" placeholder="RU – VD: Новости рынка" class="field" />
-        <input v-model="form.descriptionRu" type="text" maxlength="500" placeholder="RU – mô tả (không bắt buộc)" class="field" />
+        <input v-model="form.nameZh" type="text" maxlength="150" placeholder="ZH – VD: 市场资讯" class="field" />
+        <input v-model="form.descriptionZh" type="text" maxlength="500" placeholder="ZH – mô tả (không bắt buộc)" class="field" />
       </div>
       <label class="block"><span class="lbl">SEO Title</span><input v-model="form.seoTitle" type="text" maxlength="255" class="field" /></label>
       <label class="block"><span class="lbl">Meta Description</span><textarea v-model="form.seoDescription" rows="2" maxlength="300" class="field"></textarea></label>
@@ -78,12 +78,12 @@ import { useToast } from '@/composables/useToast'
 const toast = useToast()
 const { categories, loadCategories } = useAdminData()
 const counts = ref({})
-const empty = () => ({ id: null, name: '', slug: '', parentId: null, description: '', seoTitle: '', seoDescription: '', sortOrder: 0, isActive: true, nameEn: '', nameRu: '', descriptionEn: '', descriptionRu: '' })
+const empty = () => ({ id: null, name: '', slug: '', parentId: null, description: '', seoTitle: '', seoDescription: '', sortOrder: 0, isActive: true, nameEn: '', nameZh: '', descriptionEn: '', descriptionZh: '' })
 
-// Nhãn nhỏ cho biết danh mục đã có tên tiếng Anh / tiếng Nga chưa
+// Nhãn nhỏ cho biết danh mục đã có tên tiếng Anh / tiếng Trung chưa
 const TrBadges = (props) =>
   h('span', { class: 'ml-1 inline-flex gap-1 align-middle text-[10px] font-bold' },
-    ['En', 'Ru'].map((s) => h('span', { class: ['rounded px-1.5 no-underline', props.item['name' + s] ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'], title: props.item['name' + s] || 'Chưa dịch' }, s.toUpperCase())))
+    ['En', 'Zh'].map((s) => h('span', { class: ['rounded px-1.5 no-underline', props.item['name' + s] ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'], title: props.item['name' + s] || 'Chưa dịch' }, s.toUpperCase())))
 TrBadges.props = ['item']
 const form = reactive(empty())
 
@@ -93,7 +93,7 @@ const children = (pid) => categories.value.filter((c) => c.parentId === pid)
 const edit = (c = null, parentId = null) => {
   // null từ máy chủ -> chuỗi rỗng để ô nhập hoạt động bình thường
   Object.assign(form, c
-    ? { ...empty(), ...c, nameEn: c.nameEn || '', nameRu: c.nameRu || '', descriptionEn: c.descriptionEn || '', descriptionRu: c.descriptionRu || '' }
+    ? { ...empty(), ...c, nameEn: c.nameEn || '', nameZh: c.nameZh || '', descriptionEn: c.descriptionEn || '', descriptionZh: c.descriptionZh || '' }
     : { ...empty(), parentId })
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }

@@ -12,7 +12,7 @@
       <router-link :to="lp('/tin-tuc')" class="font-bold uppercase text-terra-gold-dark underline">{{ t('news.back') }}</router-link>
     </div>
 
-    <!-- Trang EN/RU nhưng bài chưa được dịch: không hiển thị tiếng Việt, mời đọc bản gốc -->
+    <!-- Trang EN/ZH nhưng bài chưa được dịch: không hiển thị tiếng Việt, mời đọc bản gốc -->
     <div v-else-if="!translated" class="mx-auto max-w-2xl px-4 py-28 text-center">
       <h1 class="font-serif text-3xl font-bold text-terra-red">{{ t('news.notTranslated') }}</h1>
       <p class="mt-4 text-terra-mid">{{ t('news.notTranslatedSub') }}</p>
@@ -112,7 +112,7 @@ const categories = ref([])
 const viewer = ref(null)
 const viewerItems = ref([])
 
-// Nội dung theo ngôn ngữ (title / titleEn / titleRu ...). Bản EN/RU cần có ít nhất tiêu đề + nội dung
+// Nội dung theo ngôn ngữ (title / titleEn / titleZh ...). Bản EN/ZH cần có ít nhất tiêu đề + nội dung
 const translated = computed(() => hasTx(post.value, ['title', 'content']))
 const title = computed(() => tx(post.value, 'title'))
 const summary = computed(() => tx(post.value, 'summary'))
@@ -136,7 +136,7 @@ useSeo({
   ogDescription: computed(() => (isVi.value ? post.value?.ogDescription || '' : '')),
   image: computed(() => (post.value ? assetUrl(post.value.thumbnailPath) : '')),
   canonical: computed(() => (isVi.value ? post.value?.canonicalUrl || '' : '')),
-  // Bài chưa dịch ở trang EN/RU: không cho Google lập chỉ mục
+  // Bài chưa dịch ở trang EN/ZH: không cho Google lập chỉ mục
   noindex: computed(() => post.value?.isIndex === false || (post.value && !translated.value)),
   type: 'article',
   publishedTime: computed(() => post.value?.publishedAt || post.value?.createdAt || ''),

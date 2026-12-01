@@ -38,7 +38,7 @@ const PROJECT_BY_PATH = {
   '/altara-residences': 'Altara',
   '/cyra-estero': 'CyraEstero'
 }
-// Đang ở trang dự án nào (kể cả /en/..., /ru/...) thì form tự chọn sẵn dự án đó
+// Đang ở trang dự án nào (kể cả /en/..., /zh/...) thì form tự chọn sẵn dự án đó
 const projectFromRoute = () => PROJECT_BY_PATH[splitPath(route.path).base] || ''
 const track = (channel) => trackEvent('Click_' + (channel === 'call' ? 'Hotline' : 'Zalo'), { location: 'floating_bar', page: route.path })
 const openFromBar = () => openLead({ project: projectFromRoute(), source: 'mobile-bar' })

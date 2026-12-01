@@ -23,6 +23,9 @@
       </div>
     </section>
 
+    <!-- 1b. DỰ ÁN TRỌNG ĐIỂM: Cyra Estero -->
+    <CyraSpotlight />
+
     <!-- 2. Ý nghĩa thương hiệu -->
     <section id="thuong-hieu" class="relative overflow-hidden py-16 md:py-28 bg-white">
       <ArchSketch class="absolute -bottom-6 -right-10 w-[300px] md:w-[420px] text-terra-gold-tan/30 md:text-terra-gold-tan/45" />
@@ -278,6 +281,7 @@ import BrandIcon from '@/components/BrandIcon.vue'
 import ArchSketch from '@/components/ArchSketch.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import LeadForm from '@/components/LeadForm.vue'
+import CyraSpotlight from '@/components/CyraSpotlight.vue'
 import { brand, company } from '@/data/company'
 import { API_BASE, assetUrl } from '@/utils/assets'
 import { useSeo } from '@/composables/useSeo'
@@ -337,7 +341,7 @@ const fetchLatestNews = async () => {
   loadingNews.value = true
   try {
     const res = await axios.get(`${API_BASE}/public/news`)
-    // Trang EN/RU chỉ hiện bài đã dịch
+    // Trang EN/ZH chỉ hiện bài đã dịch
     latestNews.value = (res.data?.data || []).filter((n) => hasTx(n, ['title'])).slice(0, 6)
   } catch {
     latestNews.value = []

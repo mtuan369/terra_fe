@@ -1,3 +1,4 @@
+import { applyDefaultConsent, consent, onConsentGranted } from './consent'
 // Thu thập nguồn quảng cáo (UTM, gclid, fbclid...) và bắn sự kiện cho GTM / Meta Pixel / GA4
 
 const KEY = 'terra_attribution'
@@ -76,6 +77,9 @@ export function loadTrackers(ids = {}) {
   const pixel = ids.metaPixelId || import.meta.env.VITE_META_PIXEL_ID
   const ga4 = ids.ga4Id || import.meta.env.VITE_GA4_ID
 
+  // 0. Trạng thái đồng ý cookie (Consent Mode v2) phải đặt TRƯỚC khi nạp GTM / GA4
+  applyDefaultConsent()
+
   // 1. Nạp Google Tag Manager
   if (gtm) {
     window.dataLayer = window.dataLayer || []
@@ -99,8 +103,18 @@ export function loadTrackers(ids = {}) {
     window.gtag('config', ga4)
   }
 
-  // 3. Nạp Meta Pixel
+  // 3. Nạp Meta Pixel — CHỈ khi khách đã đồng ý cookie quảng cáo
   if (pixel) {
+    if (consent.value === 'granted') loadPixel(pixel)
+    else onConsentGranted(() => loadPixel(pixel))
+  }
+}
+
+let pixelLoaded = false
+function loadPixel(pixel) {
+  if (pixelLoaded) return
+  pixelLoaded = true
+  {
     /* eslint-disable */
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return

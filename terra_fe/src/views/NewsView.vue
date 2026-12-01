@@ -89,7 +89,7 @@ import { fmtDate, hasTx, lp, t, tx } from '@/i18n'
 
 const route = useRoute()
 const allCategories = ref([])
-// Trang EN/RU chỉ hiện danh mục đã có tên dịch
+// Trang EN/ZH chỉ hiện danh mục đã có tên dịch
 const categories = computed(() => allCategories.value.filter((c) => hasTx(c, ['name'])))
 const catSlug = computed(() => route.query['danh-muc'] || '')
 const activeCategory = computed(() => categories.value.find((c) => c.slug === catSlug.value) || null)
@@ -186,7 +186,7 @@ const fetchPosts = async () => {
   currentPage.value = 1
   try {
     const res = await axios.get(`${API_BASE}/public/news`, { params: catSlug.value ? { category: catSlug.value } : {} })
-    // Trang EN/RU chỉ hiện bài đã có bản dịch (tránh khách nước ngoài thấy tiếng Việt)
+    // Trang EN/ZH chỉ hiện bài đã có bản dịch (tránh khách nước ngoài thấy tiếng Việt)
     allPosts.value = (res.data.data || []).filter((p) => hasTx(p, ['title']))
   } catch (err) {
     allPosts.value = []

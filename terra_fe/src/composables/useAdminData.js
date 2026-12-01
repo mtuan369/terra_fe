@@ -17,6 +17,8 @@ export const MEDIA_CATEGORIES = [
   { value: 'FLOOR_PLAN', label: 'Mặt bằng' },
   { value: 'PROGRESS', label: 'Tiến độ thi công' },
   { value: 'DOCUMENT', label: 'Tài liệu (PDF)' },
+  { value: 'LEGAL', label: 'Pháp lý dự án (PDF)' },
+  { value: 'SALES_POLICY', label: 'Chính sách bán hàng (PDF)' },
   { value: 'PRODUCT_IMAGE', label: 'Ảnh sản phẩm' },
   { value: 'COVER', label: 'Ảnh đại diện dự án' },
   { value: 'THUMBNAIL', label: 'Ảnh bìa bài viết' },

@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <div class="overflow-x-clip">
     <section class="relative flex min-h-[70vh] md:min-h-[80vh] items-center overflow-hidden bg-terra-ink">
       <img :src="imgBanner" :alt="oceanresort.ui.heroAlt" class="absolute inset-0 h-full w-full object-cover object-center md:object-top" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-r from-terra-ink/95 via-terra-ink/45 to-transparent"></div>
@@ -16,6 +16,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Mục lục nhanh: đưa mọi thông tin dự án lên ngay đầu trang -->
+    <ProjectQuickNav />
 
     <section class="border-b border-terra-gold/30 bg-white" data-aos="fade-up">
       <dl class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-terra-gold/30 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -41,12 +44,21 @@
         <div class="mt-10 md:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <article v-for="(item, i) in dynamicProducts" :key="item.key" class="flex flex-col overflow-hidden bg-white shadow-sm border border-terra-gold/20 group" data-aos="fade-up" :data-aos-delay="i * 100">
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-              <img :src="item.image || imgBanner" :alt="item.imageAlt || item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+              <img :src="item.image || unitCover('OceanResort', unitKey(item)) || imgBanner" :alt="item.imageAlt || item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" :style="item.image || unitCover('OceanResort', unitKey(item)) ? null : { objectPosition: ['15% 50%', '50% 50%', '85% 50%', '30% 30%'][i % 4] }" />
+              <!-- Chưa có ảnh riêng cho loại căn: hiện nhãn loại căn + diện tích để các thẻ phân biệt rõ -->
+              <div v-if="!item.image && !unitCover('OceanResort', unitKey(item))" class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-terra-ink/85 via-terra-ink/20 to-transparent p-4 text-left text-white">
+                <span class="w-fit bg-terra-red px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">{{ item.title }}</span>
+                <span v-if="item.area" class="mt-1 font-serif text-2xl font-bold text-terra-gold-light drop-shadow">{{ item.area }}</span>
+              </div>
             </div>
             <div class="flex flex-1 flex-col p-5 md:p-6 text-center font-sans">
               <h3 class="font-serif text-lg md:text-xl font-bold text-terra-ink">{{ item.title }}</h3>
               <p v-if="item.area" class="mt-2 text-xs md:text-sm text-terra-mid">{{ oceanresort.ui.area }} <strong class="text-terra-ink">{{ item.area }}</strong></p>
               <p v-if="item.price" class="mt-1 text-xs md:text-sm text-terra-mid">{{ oceanresort.ui.priceFrom }} <strong class="text-terra-red">{{ item.price }}</strong></p>
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <UnitPhotos project="OceanResort" :type="unitKey(item)" />
+                <a v-if="pdfOf(item)" :href="pdfOf(item)" target="_blank" rel="noopener" class="text-sm font-semibold text-terra-gold-dark underline underline-offset-4 hover:text-terra-red" @click="trackEvent('View_Document', { project: 'OceanResort', document: item.title })">{{ oceanresort.ui.plan }}</a>
+              </div>
               <button type="button" class="mt-5 md:mt-6 w-full bg-terra-red px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-terra-red-deep focus:outline-none" @click="askAndTrack('bang-gia', item.title)">
                 {{ oceanresort.ui.getDetailPrice }}
               </button>
@@ -56,6 +68,8 @@
       </div>
     </section>
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
+    <!-- Pháp lý & chính sách bán hàng -->
+    <ProjectDocs project-code="OceanResort" />
     <ProjectExtras project-code="OceanResort" />
 
     <!-- Tin tức dự án -->
@@ -100,6 +114,10 @@
 </template>
 
 <script setup>
+import UnitPhotos from '@/components/UnitPhotos.vue'
+import { unitCover, unitKey } from '@/data/units'
+import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
+import ProjectDocs from '@/components/ProjectDocs.vue'
 import { ref, onMounted } from 'vue'
 import AOS from 'aos'
 import FaqAccordion from '@/components/FaqAccordion.vue'
@@ -133,7 +151,22 @@ const askAndTrack = (source, interest = '') => {
   openLead({ project: oceanresort.code, interest, source })
 }
 
-const projectGallery = [{ src: imgBanner, caption: oceanresort.ui.gallery[0] }]
+// Ảnh tổng thể + tiện ích lấy từ web chủ đầu tư (public/images/units/oceanresort)
+const O = '/images/units/oceanresort/'
+const GALLERY_CAPTIONS = {
+  vi: ['Toàn cảnh The Ocean Resort bên biển Nhơn Hội', 'Phân khu biệt thự nhìn từ trên cao', 'Biệt thự hồ bơi riêng', 'Beachfront Villa 4 phòng ngủ', 'Không gian sảnh đón', 'Mặt bằng tổng thể phân khu biệt thự',
+    'Hồ bơi trung tâm bên biển', 'Hồ bơi nội khu', 'Câu lạc bộ bên biển', 'Nhà hàng ven biển', 'Pavilion bên hồ', 'Vẽla Spa', 'Phòng luyện tập thể thao', 'Con đường tre', 'Khu vui chơi trẻ em', 'Khu vui chơi trong nhà', 'Thể thao biển', 'Tiệc bãi biển về đêm'],
+  en: ['The Ocean Resort on Nhon Hoi beach', 'Aerial view of the villa zone', 'Villa with private pool', '4-bedroom Beachfront Villa', 'Lobby', 'Villa zone master plan',
+    'Central beachfront pool', 'Community pool', 'Beach club', 'Seaside restaurant', 'Lakeside pavilion', 'Vẽla Spa', 'Gym', 'Bamboo path', 'Children’s playground', 'Indoor play area', 'Water sports', 'Beach party at night'],
+  zh: ['仁会海滩上的 The Ocean Resort', '别墅区鸟瞰', '私人泳池别墅', '四居 Beachfront 别墅', '接待大堂', '别墅区总平面图',
+    '海滨中央泳池', '社区泳池', '海滩俱乐部', '海滨餐厅', '湖畔凉亭', 'Vẽla 水疗', '健身房', '竹林小径', '儿童游乐区', '室内游乐区', '水上运动', '海滩夜间派对']
+}
+const caps = GALLERY_CAPTIONS[locale.value] || GALLERY_CAPTIONS.vi
+const projectGallery = [
+  ...Array.from({ length: 6 }, (_, i) => ({ src: `${O}overview/0${i + 1}.webp`, caption: caps[i] })),
+  ...Array.from({ length: 12 }, (_, i) => ({ src: `${O}amenities/${String(i + 1).padStart(2, '0')}.webp`, caption: caps[6 + i] }))
+]
+const pdfOf = (item) => item.pdf || oceanresortBase.products.find((p) => p.key === unitKey(item))?.pdf || ''
 
 // Bảng giá + thư viện ảnh lấy từ trang quản trị; chưa nhập thì dùng dữ liệu mặc định
 const staticProducts = oceanresort.products.map((p) => ({ ...p }))

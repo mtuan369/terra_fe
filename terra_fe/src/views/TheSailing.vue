@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <div class="overflow-x-clip">
     <section class="relative flex min-h-[70vh] md:min-h-[80vh] items-center overflow-hidden bg-terra-ink">
       <img :src="imgBanner" :alt="thesailing.ui.heroAlt" class="absolute inset-0 h-full w-full object-cover object-center md:object-top" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-r from-terra-ink/95 via-terra-ink/45 to-transparent"></div>
@@ -16,6 +16,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Mục lục nhanh: đưa mọi thông tin dự án lên ngay đầu trang -->
+    <ProjectQuickNav />
 
     <section class="border-b border-terra-gold/30 bg-white" data-aos="fade-up">
       <dl class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-terra-gold/30 px-4 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -55,12 +58,13 @@
         <div class="mt-10 md:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <article v-for="(item, i) in dynamicProducts" :key="item.key" class="flex flex-col overflow-hidden bg-white shadow-sm border border-terra-gold/20 group" data-aos="fade-up" :data-aos-delay="i * 100">
             <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-              <img :src="item.image || imgBanner" :alt="item.imageAlt || item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+              <img :src="item.image || unitCover('TheSailing', unitKey(item)) || imgBanner" :alt="item.imageAlt || item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" />
             </div>
             <div class="flex flex-1 flex-col p-5 md:p-6 text-center font-sans">
               <h3 class="font-serif text-lg md:text-xl font-bold text-terra-ink">{{ item.title }}</h3>
               <p v-if="item.area" class="mt-2 text-xs md:text-sm text-terra-mid">{{ thesailing.ui.area }} <strong class="text-terra-ink">{{ item.area }}</strong></p>
               <p v-if="item.price" class="mt-1 text-xs md:text-sm text-terra-mid">{{ thesailing.ui.priceFrom }} <strong class="text-terra-red">{{ item.price }}</strong></p>
+              <UnitPhotos class="mt-3 block" project="TheSailing" :type="unitKey(item)" />
               <button type="button" class="mt-5 md:mt-6 w-full bg-terra-red px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-terra-red-deep focus:outline-none" @click="askAndTrack('bang-gia', item.title)">
                 {{ thesailing.ui.getDetailPrice }}
               </button>
@@ -69,6 +73,9 @@
         </div>
       </div>
     </section>
+    <!-- Pháp lý & chính sách bán hàng -->
+    <ProjectDocs project-code="TheSailing" />
+
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
     <ProjectExtras project-code="TheSailing" />
 
@@ -114,6 +121,10 @@
 </template>
 
 <script setup>
+import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
+import UnitPhotos from '@/components/UnitPhotos.vue'
+import ProjectDocs from '@/components/ProjectDocs.vue'
+import { unitCover, unitKey } from '@/data/units'
 import { ref, computed, onMounted } from 'vue'
 import AOS from 'aos'
 import FaqAccordion from '@/components/FaqAccordion.vue'

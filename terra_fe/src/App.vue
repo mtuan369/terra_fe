@@ -11,6 +11,8 @@
     <Footer v-if="!isAdmin" class="pb-16 md:pb-0" />
     <FloatingContact v-if="!isAdmin" />
     <LeadModal v-if="!isAdmin" />
+    <CookieConsent v-if="!isAdmin" />
+    <HalfwayCta v-if="!isAdmin" />
   </div>
 </template>
 
@@ -22,6 +24,8 @@ import Navbar from './components/Navbar.vue'
 import Footer from './components/Footer.vue'
 import FloatingContact from './components/FloatingContact.vue'
 import LeadModal from './components/LeadModal.vue'
+import CookieConsent from './components/CookieConsent.vue'
+import HalfwayCta from './components/HalfwayCta.vue'
 import { t } from './i18n'
 
 const route = useRoute()

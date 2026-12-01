@@ -40,8 +40,9 @@ export default {
       // Playfair Display mang lại cảm giác sang trọng, cổ điển cho tiêu đề BĐS
       // Be Vietnam Pro mang lại sự hiện đại, mảnh mai, dễ đọc cho nội dung
       fontFamily: {
-        serif: ['"Playfair Display"', 'serif'], 
-        sans: ['"Be Vietnam Pro"', '"Montserrat"', 'system-ui', 'sans-serif'],
+        // Tiêu đề: SVN-Days; nội dung: Sitka (theo yêu cầu 11/2026). Font sau dấu phẩy là dự phòng.
+        serif: ['"SVN-Days"', '"Playfair Display"', '"Noto Serif"', 'serif'],
+        sans: ['"Sitka Brand"', '"Noto Serif"', '"Be Vietnam Pro"', 'Georgia', 'serif'],
         brand: ['"Be Vietnam Pro"', '"Montserrat"', 'sans-serif']
       },
       backgroundImage: {

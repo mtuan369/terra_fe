@@ -44,15 +44,15 @@
           <RichEditor v-model="form.overviewHtml" :project-code="code" />
         </section>
 
-        <!-- Bản dịch tiếng Anh / tiếng Nga cho trang /en/... và /ru/... -->
+        <!-- Bản dịch tiếng Anh / tiếng Trung cho trang /en/... và /zh/... -->
         <section class="rounded-xl border border-terra-gold/40 bg-white p-4 shadow-sm md:p-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold">Bản dịch tiếng Anh / tiếng Nga</h3>
-              <p class="mt-0.5 text-xs text-gray-500">Trang dự án tiếng Anh/Nga đã có sẵn nội dung dịch. Ở đây chỉ cần nhập phần bạn tự viết thêm (mô tả, bài tổng quan, SEO). Ô trống = không hiển thị ở ngôn ngữ đó.</p>
+              <h3 class="font-bold">Bản dịch tiếng Anh / tiếng Trung</h3>
+              <p class="mt-0.5 text-xs text-gray-500">Trang dự án tiếng Anh/Trung đã có sẵn nội dung dịch. Ở đây chỉ cần nhập phần bạn tự viết thêm (mô tả, bài tổng quan, SEO). Ô trống = không hiển thị ở ngôn ngữ đó.</p>
             </div>
             <div class="flex rounded-lg border border-gray-200 p-0.5 text-sm font-bold">
-              <button v-for="l in ['En', 'Ru']" :key="l" type="button" class="rounded-md px-3 py-1.5" :class="trTab === l ? 'bg-terra-ink text-white' : 'text-gray-600 hover:bg-gray-50'" @click="trTab = l">{{ l.toUpperCase() }}</button>
+              <button v-for="l in ['En', 'Zh']" :key="l" type="button" class="rounded-md px-3 py-1.5" :class="trTab === l ? 'bg-terra-ink text-white' : 'text-gray-600 hover:bg-gray-50'" @click="trTab = l">{{ l.toUpperCase() }}</button>
             </div>
           </div>
           <div :key="trTab" class="mt-4 space-y-3">
@@ -132,7 +132,7 @@ const form = reactive({
   sortOrder: 0, isActive: true, updatedAt: null,
   // Bản dịch
   sloganEn: '', descriptionEn: '', overviewHtmlEn: '', seoTitleEn: '', seoDescriptionEn: '',
-  sloganRu: '', descriptionRu: '', overviewHtmlRu: '', seoTitleRu: '', seoDescriptionRu: ''
+  sloganZh: '', descriptionZh: '', overviewHtmlZh: '', seoTitleZh: '', seoDescriptionZh: ''
 })
 const trTab = ref('En')
 

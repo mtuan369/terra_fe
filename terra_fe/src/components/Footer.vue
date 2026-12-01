@@ -93,9 +93,17 @@
     <!-- Thanh Bản Quyền (Disclaimer) -->
     <div class="border-t border-terra-gold/20 bg-white">
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs leading-relaxed text-terra-mid sm:px-6 md:flex-row lg:px-8">
-        <p class="max-w-3xl text-center md:text-left">
-          {{ companyText('name') }} · {{ t('footer.taxCode') }} {{ company.taxCode }}
-        </p>
+        <div class="flex flex-col items-center gap-2 md:items-start">
+          <p class="max-w-3xl text-center md:text-left">
+            {{ companyText('name') }} · {{ t('footer.taxCode') }} {{ company.taxCode }}
+          </p>
+          <nav :aria-label="t('footer.legalNav')" class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] md:justify-start">
+            <router-link :to="lp('/chinh-sach-bao-mat')" class="transition-colors hover:text-terra-red">{{ t('footer.privacy') }}</router-link>
+            <router-link :to="lp('/dieu-khoan-su-dung')" class="transition-colors hover:text-terra-red">{{ t('footer.terms') }}</router-link>
+            <router-link :to="lp('/chinh-sach-cookie')" class="transition-colors hover:text-terra-red">{{ t('footer.cookie') }}</router-link>
+            <button type="button" class="transition-colors hover:text-terra-red" @click="openCookieSettings">{{ t('footer.cookieSettings') }}</button>
+          </nav>
+        </div>
         <p class="shrink-0 font-bold tracking-wide text-terra-ink">
           &copy; {{ year }} Terra Viet Land. {{ t('footer.rights') }}
         </p>
@@ -109,17 +117,18 @@ import { computed } from 'vue'
 import logo from '../assets/LOGO.png'
 import { company, companyText } from '@/data/company'
 import { localeInfo, lp, t } from '@/i18n'
+import { openCookieSettings } from '@/utils/consent'
 
 const year = new Date().getFullYear()
-// Bản đồ Google hiển thị theo ngôn ngữ đang chọn (hl=en / ru / vi)
-const mapSrc = computed(() => `https://maps.google.com/maps?q=Terra%20Viet%20Land,%20225%20L%C3%AA%20%C4%90%E1%BB%A9c%20Th%E1%BB%8D,%20Quy%20Nh%C6%A1n,%20Gia%20Lai&t=&z=16&ie=UTF8&iwloc=&output=embed&hl=${localeInfo.value.code}`)
+// Bản đồ Google hiển thị theo ngôn ngữ đang chọn (hl=en / zh-CN / vi)
+const mapSrc = computed(() => `https://maps.google.com/maps?q=Terra%20Viet%20Land,%20225%20L%C3%AA%20%C4%90%E1%BB%A9c%20Th%E1%BB%8D,%20Quy%20Nh%C6%A1n,%20Gia%20Lai&t=&z=16&ie=UTF8&iwloc=&output=embed&hl=${localeInfo.value.code === 'zh' ? 'zh-CN' : localeInfo.value.code}`)
 // Tên dự án là tên riêng; chữ "Quy Nhơn" được dịch theo ngôn ngữ
 const footerProjects = [
+  { to: '/cyra-estero', label: 'Cyra Estero ★' },
   { to: '/simona-heights', label: 'Simona Heights' },
   { to: '/qterra', label: "Q'Terra" },
   { to: '/the-sailing', label: 'The Sailing' },
   { to: '/the-ocean-resort', label: 'The Ocean Resort' },
-  { to: '/altara-residences', label: 'Altara Residences' },
-  { to: '/cyra-estero', label: 'Cyra Estero' }
+  { to: '/altara-residences', label: 'Altara Residences' }
 ]
 </script>

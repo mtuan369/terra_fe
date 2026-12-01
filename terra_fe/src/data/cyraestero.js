@@ -1,6 +1,7 @@
 // Cyra Estero Quy Nhơn – nguồn: cyraestero.vn (web chính thức CNT Group) và bộ tài liệu bán hàng CNT (11/2026)
 // Ảnh lấy từ web chủ đầu tư. Muốn thay ảnh: Admin › Kho ảnh › Cyra Estero (ảnh tải lên sẽ được ưu tiên hiển thị).
-const W = 'https://cyraestero.vn/wp-content/uploads/'
+// Ảnh/tài liệu tải từ web chủ đầu tư cyraestero.vn, lưu trên web Terra (public/cyraestero) để không phụ thuộc web ngoài
+const W = '/cyraestero/'
 
 export const cyraestero = {
   code: 'CyraEstero',
@@ -87,23 +88,24 @@ export const cyraestero = {
   ],
 
   // Layout căn hộ điển hình (diện tích theo tài liệu bán hàng CNT)
-  // image: tải ảnh layout lên Admin › Kho ảnh › Cyra Estero › "Mặt bằng", đặt chú thích đúng mã căn (VD: ST.01) để tự hiện ở đây
+  // image: layout 3D + mặt bằng của chủ đầu tư (public/images/units/cyraestero). Muốn thay: tải ảnh lên
+  // Admin › Kho ảnh › Cyra Estero › "Mặt bằng", chú thích đúng mã căn (VD: ST.01) – ảnh admin được ưu tiên
   units: [
-    { code: 'ST.01', type: 'Studio', rooms: 'Studio – 1WC', net: '32,19', gross: '36,00', color: '#9cc79a', note: 'Phòng khách + ngủ liên thông, bếp, vệ sinh, lô gia' },
-    { code: 'A.02', type: '1PN+1', rooms: '1PN+1 – 1WC', net: '46,84', gross: '53,19', color: '#e9cf6b', note: 'Phòng khách, bàn ăn, phòng ngủ, phòng đa năng, lô gia' },
-    { code: 'A.06', type: '1PN+1', rooms: '1PN+1 – 1WC', net: '48,16', gross: '56,62', color: '#e9cf6b', note: 'Phòng khách, bàn ăn, phòng ngủ, phòng đa năng, lô gia' },
-    { code: 'B.03', type: '2PN', rooms: '2PN – 2WC', net: '56,74', gross: '62,03', color: '#eaa6a6', note: 'Phòng khách, bàn ăn, 2 phòng ngủ, 2 vệ sinh, lô gia' },
-    { code: 'C.02', type: '2PN+1', rooms: '2PN+1 – 2WC', net: '73,13', gross: '80,87', color: '#9ec3e6', note: 'Phòng khách, bàn ăn, 2 phòng ngủ (1 master), phòng đa năng, giặt phơi, lô gia' },
-    { code: 'C.01', type: '3PN', rooms: '3PN – 2WC', net: '73,14', gross: '80,87', color: '#9ec3e6', note: 'Phòng khách, bàn ăn, 3 phòng ngủ (1 master), 2 vệ sinh, giặt phơi, lô gia' }
+    { code: 'ST.01', image: '/images/units/cyraestero/st01.webp', type: 'Studio', rooms: 'Studio – 1WC', net: '32,19', gross: '36,00', color: '#9cc79a', note: 'Phòng khách + ngủ liên thông, bếp, vệ sinh, lô gia' },
+    { code: 'A.02', image: '/images/units/cyraestero/a02.webp', type: '1PN+1', rooms: '1PN+1 – 1WC', net: '46,84', gross: '53,19', color: '#e9cf6b', note: 'Phòng khách, bàn ăn, phòng ngủ, phòng đa năng, lô gia' },
+    { code: 'A.06', image: '/images/units/cyraestero/a06.webp', type: '1PN+1', rooms: '1PN+1 – 1WC', net: '48,16', gross: '56,62', color: '#e9cf6b', note: 'Phòng khách, bàn ăn, phòng ngủ, phòng đa năng, lô gia' },
+    { code: 'B.03', image: '/images/units/cyraestero/b03.webp', type: '2PN', rooms: '2PN – 2WC', net: '56,74', gross: '62,03', color: '#eaa6a6', note: 'Phòng khách, bàn ăn, 2 phòng ngủ, 2 vệ sinh, lô gia' },
+    { code: 'C.02', image: '/images/units/cyraestero/c02.webp', type: '2PN+1', rooms: '2PN+1 – 2WC', net: '73,13', gross: '80,87', color: '#9ec3e6', note: 'Phòng khách, bàn ăn, 2 phòng ngủ (1 master), phòng đa năng, giặt phơi, lô gia' },
+    { code: 'C.01', image: '/images/units/cyraestero/c01.webp', type: '3PN', rooms: '3PN – 2WC', net: '73,14', gross: '80,87', color: '#9ec3e6', note: 'Phòng khách, bàn ăn, 3 phòng ngủ (1 master), 2 vệ sinh, giặt phơi, lô gia' }
   ],
 
   // Bảng giá: chủ đầu tư chưa công bố giá -> hiển thị "Liên hệ". Cập nhật giá tại Admin › Bảng giá › Cyra Estero
   products: [
-    { key: 'studio', title: 'Căn hộ Studio', area: '32,19 m²', price: 'Liên hệ', image: W + '2026/10/phong-khach-1.jpg' },
-    { key: '1pn', title: 'Căn hộ 1PN+1', area: '46,84 – 48,16 m²', price: 'Liên hệ', image: W + '2026/11/can-ho-co-logia.jpg' },
-    { key: '2pn', title: 'Căn hộ 2PN', area: '56,74 m²', price: 'Liên hệ', image: W + '2026/10/reason-img-02.jpg' },
-    { key: '2pn1', title: 'Căn hộ 2PN+1', area: '73,13 m²', price: 'Liên hệ', image: W + '2026/11/view-song.jpg' },
-    { key: '3pn', title: 'Căn hộ 3PN', area: '73,14 m²', price: 'Liên hệ', image: W + '2026/10/overview-bg.jpg' },
+    { key: 'studio', title: 'Căn hộ Studio', area: '32,19 m²', price: 'Liên hệ', image: '/images/units/cyraestero/st01-thumb.webp' },
+    { key: '1pn', title: 'Căn hộ 1PN+1', area: '46,84 – 48,16 m²', price: 'Liên hệ', image: '/images/units/cyraestero/a02-thumb.webp' },
+    { key: '2pn', title: 'Căn hộ 2PN', area: '56,74 m²', price: 'Liên hệ', image: '/images/units/cyraestero/b03-thumb.webp' },
+    { key: '2pn1', title: 'Căn hộ 2PN+1', area: '73,13 m²', price: 'Liên hệ', image: '/images/units/cyraestero/c02-thumb.webp' },
+    { key: '3pn', title: 'Căn hộ 3PN', area: '73,14 m²', price: 'Liên hệ', image: '/images/units/cyraestero/c01-thumb.webp' },
     { key: 'shophouse', title: 'Shophouse', area: '8 căn khối đế', price: 'Liên hệ', image: W + '2026/11/vi-tri-dac-dia.jpg' }
   ],
   productOptions: ['Studio', '1PN+1', '2PN', '2PN+1', '3PN', 'Shophouse'],
@@ -116,7 +118,15 @@ export const cyraestero = {
     { src: W + '2026/11/ho-boi-tran-bo.jpg', caption: 'Hồ bơi tràn bờ' },
     { src: W + '2026/11/duong-dao-bo-ven-song-ha-thanh.jpg', caption: 'Đường dạo bộ ven sông Hà Thanh' },
     { src: W + '2026/10/overview-bg.jpg', caption: 'Không gian phố sông' },
-    { src: W + '2026/11/khu-vui-choi-thieu-nhi.jpg', caption: 'Khu vui chơi thiếu nhi' }
+    { src: W + '2026/11/khu-vui-choi-thieu-nhi.jpg', caption: 'Khu vui chơi thiếu nhi' },
+    { src: '/images/units/cyraestero/tien-do/01.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (1/8)' },
+    { src: '/images/units/cyraestero/tien-do/02.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (2/8)' },
+    { src: '/images/units/cyraestero/tien-do/03.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (3/8)' },
+    { src: '/images/units/cyraestero/tien-do/04.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (4/8)' },
+    { src: '/images/units/cyraestero/tien-do/05.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (5/8)' },
+    { src: '/images/units/cyraestero/tien-do/06.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (6/8)' },
+    { src: '/images/units/cyraestero/tien-do/07.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (7/8)' },
+    { src: '/images/units/cyraestero/tien-do/08.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (8/8)' }
   ],
 
   videos: [
@@ -271,7 +281,8 @@ export const cyraesteroI18n = {
     productOptions: ['Studio', '1BR+1', '2BR', '2BR+1', '3BR', 'Shophouse'],
     gallery: [
       { caption: 'Cyra Estero by the Ha Thanh River' }, { caption: 'Project perspective' }, { caption: 'Amenities perspective' }, { caption: 'Show apartment living room' },
-      { caption: 'Infinity pool' }, { caption: 'Ha Thanh riverside promenade' }, { caption: 'Riverside living space' }, { caption: 'Children’s playground' }
+      { caption: 'Infinity pool' }, { caption: 'Ha Thanh riverside promenade' }, { caption: 'Riverside living space' }, { caption: 'Children’s playground' },
+      { caption: 'Basement foundation construction (1/8)' }, { caption: 'Basement foundation construction (2/8)' }, { caption: 'Basement foundation construction (3/8)' }, { caption: 'Basement foundation construction (4/8)' }, { caption: 'Basement foundation construction (5/8)' }, { caption: 'Basement foundation construction (6/8)' }, { caption: 'Basement foundation construction (7/8)' }, { caption: 'Basement foundation construction (8/8)' }
     ],
     videos: [{ title: 'Cyra Estero Quy Nhon introduction film' }, { title: 'Cyra Estero Quy Nhon project video' }],
     brochure: { title: 'Cyra Estero project information (PDF · 6 MB, Vietnamese)' },
@@ -342,143 +353,428 @@ export const cyraesteroI18n = {
       hotline: 'Support hotline:'
     }
   },
-  ru: {
-    name: 'Cyra Estero Quy Nhon',
-    tagline: 'Привилегия качественной жизни у реки',
-    heroLine: 'Новый стандарт жизни в приморском Куинёне',
-    intro:
-      'Cyra Estero Quy Nhon – проект апартаментов CNT Group на улице Хюинь Тан Фат, прямо на берегу реки Хатхань, рядом с мостом Хюинь Тан Фат и перекрёстком улиц Хюинь Тан Фат – Ле Чонг Тан – Хоанг Ван Тхай. 18 этажей, 210 апартаментов и 8 шопхаусов, у каждой квартиры есть лоджия. Проект создан для молодых семей, которые любят городскую жизнь у воды.',
-    phoSong: 'Здесь городской ритм встречается с рекой Хатхань, открывая современное, просторное и вдохновляющее пространство для жизни.',
-    facts: [{ label: 'этажей · 2 подземных' }, { label: 'апартаментов · 8 шопхаусов' }, { label: 'квартир с лоджией' }, { label: 'объектов инфраструктуры' }],
-    overview: [
-      ['Название', 'Cyra Estero Quy Nhon'],
-      ['Застройщик', 'CNT Group (более 40 лет на рынке, акции на бирже HOSE)'],
-      ['Адрес', 'ул. Хюинь Тан Фат, район Куинён, провинция Зялай – на берегу реки Хатхань, рядом с мостом Хюинь Тан Фат'],
-      ['Масштаб', '18 надземных этажей, 2 подземных'],
-      ['Продукты', '210 апартаментов и 8 шопхаусов; 14 квартир на этаже'],
-      ['Типы квартир', 'Студия, 1 спальня+1, 2 спальни, 2 спальни+1, 3 спальни'],
-      ['Площадь квартир', '32,18 м² – 73,14 м² (чистая)'],
-      ['Инфраструктура', 'Более 25 объектов: бассейн-инфинити, тренажёрный зал, барбекю и набережная у реки, спортивная зона, детская площадка...'],
-      ['Генподрядчик', 'DECOFI'],
-      ['Архитектор', 'GKARCHI'],
-      ['Банки-партнёры', 'Vietcombank, BIDV (соглашение о финансировании подписано в октябре 2026)'],
-      ['Ход строительства', 'Сентябрь 2026: возводится фундамент подземной части'],
-      ['Офис продаж', 'Перекрёсток Хюинь Тан Фат – Ле Чонг Тан – Хоанг Ван Тхай']
+  zh: {
+    "name": "Cyra Estero 归仁",
+    "tagline": "尊享品质滨河生活",
+    "heroLine": "滨海归仁的全新生活标准",
+    "intro": "Cyra Estero 归仁是 CNT 集团开发的公寓项目，临黄晋发街，紧邻河清河与黄晋发桥，位于黄晋发 – 黎仲晋 – 黄文泰三街交汇处。项目楼高18层，共210套公寓和8间商铺，所有公寓均带阳台，专为热爱城市滨水生活的年轻家庭打造。",
+    "phoSong": "都市生活与河清河交汇之处，开启现代、通透、富有灵感的居所。",
+    "facts": [
+      {
+        "label": "层 · 2层地下室"
+      },
+      {
+        "label": "套公寓 · 8间商铺"
+      },
+      {
+        "label": "的公寓带阳台"
+      },
+      {
+        "label": "项内部配套"
+      }
     ],
-    location: {
-      lead: 'На берегу реки, у моста и прямо на перекрёстке трёх главных улиц – Хюинь Тан Фат, Ле Чонг Тан и Хоанг Ван Тхай. Из Cyra Estero быстро добраться до приморского центра и главных объектов Куинёна.',
-      groups: [
-        { places: ['Университет FPT Куинён', 'Рынок Динь', 'Морская площадь Нгуен Тат Тхань', 'Стадион Куинёна', 'Центральная больница Зялай'] },
-        { places: ['Супермаркет GO! Куинён', 'MM Mega Market', 'Университет Куинёна', 'iSchool Куинён', 'Университет Куанг Чунг'] },
-        { places: ['Курортная зона Ки Ко – Эо Зо', 'Рыбацкая деревня Нёнли', 'FLC Zoo Safari Park', 'Международный аэропорт Фукат'] }
+    "overview": [
+      [
+        "项目名称",
+        "Cyra Estero 归仁"
+      ],
+      [
+        "开发商",
+        "CNT 集团（逾40年经营历史，HOSE上市企业）"
+      ],
+      [
+        "位置",
+        "嘉莱省归仁坊黄晋发街临街 – 位于河清河畔，紧邻黄晋发桥"
+      ],
+      [
+        "规模",
+        "地上18层，地下2层"
+      ],
+      [
+        "产品",
+        "210套公寓和8间商铺；每层14户"
+      ],
+      [
+        "户型",
+        "开间、一居室+1、两居室、两居室+1、三居室"
+      ],
+      [
+        "户型面积",
+        "32.18 m² – 73.14 m²（套内面积）"
+      ],
+      [
+        "配套设施",
+        "超过25项内部配套：无边泳池、健身房、滨河烧烤区与步道、运动区、儿童游乐区……"
+      ],
+      [
+        "总承包商",
+        "DECOFI"
+      ],
+      [
+        "设计顾问",
+        "GKARCHI"
+      ],
+      [
+        "融资银行",
+        "Vietcombank、BIDV（2026年10月签署融资协议）"
+      ],
+      [
+        "工程进度",
+        "2026年9月：地下室基础施工中"
+      ],
+      [
+        "售楼处",
+        "黄晋发 – 黎仲晋 – 黄文泰交汇处"
+      ]
+    ],
+    "location": {
+      "lead": "临河、靠桥，位于黄晋发、黎仲晋、黄文泰三条主干道交汇处，Cyra Estero 可快速通达滨海中心及归仁各大配套。",
+      "groups": [
+        {
+          "places": [
+            "FPT大学归仁校区",
+            "廷市场",
+            "阮必成海滨广场",
+            "归仁体育场",
+            "嘉莱中心综合医院"
+          ]
+        },
+        {
+          "places": [
+            "GO! 归仁超市",
+            "MM Mega Market",
+            "归仁大学",
+            "iSchool 归仁",
+            "光中大学"
+          ]
+        },
+        {
+          "places": [
+            "奇谷 – 风口海滩度假区",
+            "仁里渔村",
+            "FLC 野生动物园",
+            "符吉国际机场"
+          ]
+        }
       ]
     },
-    reasons: [
-      { title: 'Престижное расположение', text: 'У реки, рядом с мостом, прямо на перекрёстке Хюинь Тан Фат – Ле Чонг Тан – Хоанг Ван Тхай.' },
-      { title: 'Покой у реки Хатхань', text: 'Вид на реку Хатхань дарит простор и спокойствие посреди приморского города – каждое возвращение домой становится минутой отдыха у воды.' },
-      { title: 'Более 25 современных объектов', text: 'Бассейн, тренажёрный зал, набережная и барбекю у реки – всё для спорта, отдыха и семейного досуга.' },
-      { title: 'Лоджия в каждой квартире', text: 'Собственная лоджия – это свежий воздух, место для зелени и приятный отдых прямо дома.' },
-      { title: 'Надёжный застройщик', text: 'Опыт CNT Group более 40 лет: проект ориентирован на качество строительства и долгосрочную ценность для жителей.' },
-      { title: 'Чистые документы', text: 'Прозрачная юридическая информация позволяет спокойно изучить проект, сравнить варианты и принять решение.' }
+    "reasons": [
+      {
+        "title": "黄金位置",
+        "text": "临河、靠桥，位于黄晋发 – 黎仲晋 – 黄文泰交汇处。"
+      },
+      {
+        "title": "河清河畔的宁静",
+        "text": "河清河景观带来开阔通透的空间，在滨海城市中享受一份安宁——每一次回家都是河畔的静好时光。"
+      },
+      {
+        "title": "超过25项现代配套",
+        "text": "从泳池、健身房到滨河步道与烧烤区，丰富配套满足运动、休闲与家庭时光。"
+      },
+      {
+        "title": "每套公寓都带阳台",
+        "text": "每户私属阳台，引入清新空气，留出绿植与居家放松的空间。"
+      },
+      {
+        "title": "值得信赖的开发商",
+        "text": "依托 CNT 集团逾40年经验，项目注重施工质量和住户的长期居住价值。"
+      },
+      {
+        "title": "法律手续完善",
+        "text": "清晰透明的法律信息，让购房者安心研究、比较并放心决策。"
+      }
     ],
-    amenities: {
-      intro: 'Каждый день в Cyra Estero – это удовольствие от более чем 25 объектов инфраструктуры.',
-      highlights: [{ title: 'Набережная реки Хатхань' }, { title: 'Бассейн-инфинити' }, { title: 'Спортивная зона' }, { title: 'Прогулочная дорожка' }, { title: 'Детская площадка' }],
-      plans: [{ label: '1-й этаж' }, { label: '3-й этаж' }, { label: 'Крыша' }]
+    "amenities": {
+      "intro": "在 Cyra Estero 的每一天，都是拥有25项以上内部配套的享受之旅。",
+      "highlights": [
+        {
+          "title": "河清河滨河步道"
+        },
+        {
+          "title": "无边泳池"
+        },
+        {
+          "title": "运动区"
+        },
+        {
+          "title": "内部步道"
+        },
+        {
+          "title": "儿童游乐区"
+        }
+      ],
+      "plans": [
+        {
+          "label": "首层"
+        },
+        {
+          "label": "3层"
+        },
+        {
+          "label": "屋顶"
+        }
+      ]
     },
-    floorPlans: [
-      { label: 'Этажи 3A · 5 · 6 · 12A', types: ['Студия', '1 спальня+1 – 1 с/у', '2 спальни – 2 с/у'] },
-      { label: 'Этажи 7 – 12', types: ['Студия', '1 спальня+1 – 1 с/у', '2 спальни – 2 с/у', '2 спальни+1 – 2 с/у'] },
-      { label: 'Этажи 14 – 18', types: ['Студия', '1 спальня+1 – 1 с/у', '2 спальни – 2 с/у', '3 спальни – 2 с/у'] }
+    "floorPlans": [
+      {
+        "label": "3A · 5 · 6 · 12A 层",
+        "types": [
+          "开间",
+          "一居室+1 – 1卫",
+          "两居室 – 2卫"
+        ]
+      },
+      {
+        "label": "7 – 12层",
+        "types": [
+          "开间",
+          "一居室+1 – 1卫",
+          "两居室 – 2卫",
+          "两居室+1 – 2卫"
+        ]
+      },
+      {
+        "label": "14 – 18层",
+        "types": [
+          "开间",
+          "一居室+1 – 1卫",
+          "两居室 – 2卫",
+          "三居室 – 2卫"
+        ]
+      }
     ],
-    units: [
-      { rooms: 'Студия – 1 с/у', net: '32,19', gross: '36,00', note: 'Совмещённые гостиная и спальня, кухня, санузел, лоджия' },
-      { rooms: '1 спальня+1 – 1 с/у', note: 'Гостиная, обеденная зона, спальня, многофункциональная комната, лоджия' },
-      { rooms: '1 спальня+1 – 1 с/у', note: 'Гостиная, обеденная зона, спальня, многофункциональная комната, лоджия' },
-      { rooms: '2 спальни – 2 с/у', note: 'Гостиная, обеденная зона, 2 спальни, 2 санузла, лоджия' },
-      { rooms: '2 спальни+1 – 2 с/у', note: 'Гостиная, обеденная зона, 2 спальни (1 мастер), многофункциональная комната, постирочная, лоджия' },
-      { rooms: '3 спальни – 2 с/у', note: 'Гостиная, обеденная зона, 3 спальни (1 мастер), 2 санузла, постирочная, лоджия' }
+    "units": [
+      {
+        "rooms": "开间 – 1卫",
+        "net": "32.19",
+        "gross": "36.00",
+        "note": "开放式起居与卧室区、厨房、卫生间、阳台"
+      },
+      {
+        "rooms": "一居室+1 – 1卫",
+        "net": "46.84",
+        "gross": "53.19",
+        "note": "客厅、餐厅、卧室、多功能房、阳台"
+      },
+      {
+        "rooms": "一居室+1 – 1卫",
+        "net": "48.16",
+        "gross": "56.62",
+        "note": "客厅、餐厅、卧室、多功能房、阳台"
+      },
+      {
+        "rooms": "两居室 – 2卫",
+        "net": "56.74",
+        "gross": "62.03",
+        "note": "客厅、餐厅、2间卧室、2个卫生间、阳台"
+      },
+      {
+        "rooms": "两居室+1 – 2卫",
+        "net": "73.13",
+        "gross": "80.87",
+        "note": "客厅、餐厅、2间卧室（含1间主卧）、多功能房、洗衣区、阳台"
+      },
+      {
+        "rooms": "三居室 – 2卫",
+        "net": "73.14",
+        "gross": "80.87",
+        "note": "客厅、餐厅、3间卧室（含1间主卧）、2个卫生间、洗衣区、阳台"
+      }
     ],
-    products: [
-      { title: 'Студия', area: '32,19 м²', price: 'По запросу' },
-      { title: 'Апартаменты 1 спальня+1', area: '46,84 – 48,16 м²', price: 'По запросу' },
-      { title: 'Апартаменты 2 спальни', area: '56,74 м²', price: 'По запросу' },
-      { title: 'Апартаменты 2 спальни+1', area: '73,13 м²', price: 'По запросу' },
-      { title: 'Апартаменты 3 спальни', area: '73,14 м²', price: 'По запросу' },
-      { title: 'Шопхаус', area: '8 помещений в стилобате', price: 'По запросу' }
+    "products": [
+      {
+        "title": "开间公寓",
+        "area": "32.19 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "一居室+1公寓",
+        "area": "46.84 – 48.16 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "两居室公寓",
+        "area": "56.74 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "两居室+1公寓",
+        "area": "73.13 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "三居室公寓",
+        "area": "73.14 m²",
+        "price": "请咨询"
+      },
+      {
+        "title": "商铺",
+        "area": "裙楼8间",
+        "price": "请咨询"
+      }
     ],
-    productOptions: ['Студия', '1 спальня+1', '2 спальни', '2 спальни+1', '3 спальни', 'Шопхаус'],
-    gallery: [
-      { caption: 'Cyra Estero на берегу реки Хатхань' }, { caption: 'Визуализация проекта' }, { caption: 'Визуализация инфраструктуры' }, { caption: 'Гостиная в шоуруме' },
-      { caption: 'Бассейн-инфинити' }, { caption: 'Набережная реки Хатхань' }, { caption: 'Пространство у реки' }, { caption: 'Детская площадка' }
+    "productOptions": [
+      "开间",
+      "一居室+1",
+      "两居室",
+      "两居室+1",
+      "三居室",
+      "商铺"
     ],
-    videos: [{ title: 'Презентационный фильм Cyra Estero Quy Nhon' }, { title: 'Видео проекта Cyra Estero Quy Nhon' }],
-    brochure: { title: 'Информация о проекте Cyra Estero (PDF · 6 МБ, на вьетнамском)' },
-    partners: [{ role: 'Застройщик' }, { role: 'Генподрядчик' }, { role: 'Архитектор' }, { role: 'Банки-партнёры' }],
-    faq: [
-      { q: 'Где находится Cyra Estero Quy Nhon?', a: 'Проект находится на улице Хюинь Тан Фат, район Куинён, провинция Зялай, на берегу реки Хатхань, рядом с мостом Хюинь Тан Фат и прямо у перекрёстка Хюинь Тан Фат – Ле Чонг Тан – Хоанг Ван Тхай.' },
-      { q: 'Кто застройщик?', a: 'Проект реализует CNT Group, генподрядчик – DECOFI, архитектор – GKARCHI. Vietcombank и BIDV подписали соглашения о финансировании проекта.' },
-      { q: 'Какие типы квартир есть в проекте?', a: 'Студия (32,19 м²), 1 спальня+1 (46,84 – 48,16 м²), 2 спальни (56,74 м²), 2 спальни+1 (73,13 м²) и 3 спальни (73,14 м²), чистая площадь; 14 квартир на этаже, у каждой есть лоджия. Также есть 8 шопхаусов.' },
-      { q: 'Как идёт строительство?', a: 'По данным на сентябрь 2026 года ведутся работы по фундаменту подземной части.' },
-      { q: 'Какие цены и условия продажи?', a: 'Застройщик ещё не опубликовал официальный прайс. Оставьте заявку, и Terra Viet Land – официальный дистрибьютор F1 – пришлёт прайс, условия и список квартир сразу после старта продаж.' }
+    "gallery": [
+      {
+        "caption": "河清河畔的 Cyra Estero"
+      },
+      {
+        "caption": "项目效果图"
+      },
+      {
+        "caption": "配套效果图"
+      },
+      {
+        "caption": "样板间客厅"
+      },
+      {
+        "caption": "无边泳池"
+      },
+      {
+        "caption": "河清河滨河步道"
+      },
+      {
+        "caption": "滨河生活空间"
+      },
+      {
+        "caption": "儿童游乐区"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（1/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（2/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（3/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（4/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（5/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（6/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（7/8）"
+      },
+      {
+        "caption": "Cyra Estero 地下室基础施工进度（8/8）"
+      }
     ],
-    ui: {
-      seoTitle: 'Cyra Estero Куинён – апартаменты у реки Хатхань от CNT Group | Terra Viet Land',
-      seoDesc: 'Cyra Estero, Куинён (Вьетнам): 18 этажей, 210 квартир от студий до 3 спален (32–73 м²), лоджия в каждой квартире, 25+ объектов инфраструктуры у реки Хатхань. Планировки и прайс.',
-      street: 'ул. Хюинь Тан Фат',
-      heroAlt: 'Cyra Estero Quy Nhon на берегу реки Хатхань',
-      badge: 'Открыта приоритетная запись',
-      city: 'Куинён',
-      ctaPrice: 'Получить прайс и список квартир',
-      kicker: 'Жизнь у реки',
-      riverTitle: 'Качественная жизнь у реки Хатхань',
-      unitArea: 'Площадь квартир',
-      developer: 'Застройщик',
-      riverAlt: 'Пространство у реки в Cyra Estero Quy Nhon',
-      loggia: 'квартир с лоджией',
-      locationTitle: 'В центре всех впечатлений',
-      mapAlt: 'Карта расположения Cyra Estero Quy Nhon',
-      minutes: 'мин',
-      reasonsTitle: '6 причин выбрать Cyra Estero',
-      amenitiesTitle: 'Более 25 объектов инфраструктуры',
-      amenityPlans: 'Планы инфраструктуры',
-      chooseAmenityPlan: 'Выберите план инфраструктуры',
-      amenityPlanAlt: 'План инфраструктуры Cyra Estero – {name}',
-      floorTitle: 'Типовые планировки этажей',
-      floorSub: '14 квартир на этаже · у каждой лоджия',
-      chooseFloor: 'Выберите этаж',
-      floorAlt: 'Планировка Cyra Estero Quy Nhon – {name}',
-      perFloor: '14 квартир / этаж',
-      unitTypes: 'Типы квартир',
-      zoomHint: 'Наведите курсор (или коснитесь), чтобы увеличить план. Данные справочные, официальные – по договору купли-продажи.',
-      layoutTitle: 'Планировки квартир',
-      layoutSub: 'Площади по документам застройщика',
-      chooseUnit: 'Выберите тип квартиры',
-      unitLayoutAlt: 'Планировка квартиры {name} в Cyra Estero',
-      unitPosAlt: 'Расположение квартиры {name} на этаже',
-      unitPos: 'Расположение квартиры {name} на этаже',
-      unitTitle: 'Квартира {name}',
-      netArea: 'Чистая площадь',
-      grossArea: 'Площадь по осям стен',
-      unitPrice: 'Узнать цену квартиры {name}',
-      productsTitle: 'Квартиры и цены Cyra Estero',
-      productsSub: 'Застройщик ещё не опубликовал официальные цены. Оставьте заявку, чтобы первым получить прайс и условия.',
-      area: 'Площадь',
-      price: 'Цена',
-      getDetailPrice: 'Получить подробный прайс',
-      mediaTitle: 'Фото и видео',
-      brochureAlt: 'Брошюра проекта Cyra Estero',
-      brochureSub: 'Скачать брошюру проекта',
-      builtBy: 'Создатели проекта',
-      agentBefore: 'Terra Viet Land –',
-      agentStrong: 'официальный дистрибьютор F1',
-      agentAfter: 'этого проекта.',
-      overviewTitle: 'Обзор проекта',
-      overviewNote: 'Информация и изображения носят справочный характер и могут меняться застройщиком. Официальные данные – в договоре купли-продажи.',
-      faqTitle: 'Вопросы о проекте',
-      formTitle: 'Получить прайс Cyra Estero',
-      formSub: 'Оставьте контакты, и специалист пришлёт прайс, условия продажи и список квартир, как только застройщик их опубликует.',
-      hotline: 'Горячая линия:'
+    "videos": [
+      {
+        "title": "Cyra Estero 归仁介绍影片"
+      },
+      {
+        "title": "Cyra Estero 归仁项目视频"
+      }
+    ],
+    "brochure": {
+      "title": "Cyra Estero 项目资料（PDF · 6 MB，越南语）"
+    },
+    "partners": [
+      {
+        "role": "开发商"
+      },
+      {
+        "role": "总承包商"
+      },
+      {
+        "role": "设计顾问"
+      },
+      {
+        "role": "融资银行"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cyra Estero 归仁在哪里？",
+        "a": "项目临嘉莱省归仁坊黄晋发街，位于河清河畔，紧邻黄晋发桥，正处黄晋发 – 黎仲晋 – 黄文泰交汇处。"
+      },
+      {
+        "q": "开发商是谁？",
+        "a": "项目由 CNT 集团开发，DECOFI 为总承包商，GKARCHI 为设计顾问。Vietcombank 和 BIDV 已与项目签署融资协议。"
+      },
+      {
+        "q": "有哪些户型？",
+        "a": "开间（32.19 m²）、一居室+1（46.84 – 48.16 m²）、两居室（56.74 m²）、两居室+1（73.13 m²）和三居室（73.14 m²），均为套内面积；每层14户，所有公寓均带阳台。另有8间商铺。"
+      },
+      {
+        "q": "目前工程进度如何？",
+        "a": "截至2026年9月，地下室基础正在施工。"
+      },
+      {
+        "q": "价格和销售政策如何？",
+        "a": "开发商尚未公布正式价格表。请留下您的联系方式，Terra Viet Land（官方一级代理）将在开盘后第一时间发送价格表、销售政策和可售房源。"
+      }
+    ],
+    "ui": {
+      "seoTitle": "Cyra Estero 归仁 – CNT 集团滨河公寓 | Terra Viet Land",
+      "seoDesc": "越南归仁 Cyra Estero：18层，210套公寓，开间至三居室（32–73 m²），户户带阳台，25项以上配套，位于河清河畔。平面图、户型图及价格表。",
+      "street": "黄晋发街",
+      "heroAlt": "河清河畔的 Cyra Estero 归仁",
+      "badge": "优先登记进行中",
+      "city": "归仁",
+      "ctaPrice": "获取价格表和可售房源",
+      "kicker": "滨河生活",
+      "riverTitle": "河清河畔的品质生活",
+      "unitArea": "户型面积",
+      "developer": "开发商",
+      "riverAlt": "Cyra Estero 归仁滨河生活空间",
+      "loggia": "的公寓带阳台",
+      "locationTitle": "连接每一种体验",
+      "mapAlt": "Cyra Estero 归仁区位图",
+      "minutes": "分钟",
+      "reasonsTitle": "选择 Cyra Estero 的6大理由",
+      "amenitiesTitle": "超过25项内部配套",
+      "amenityPlans": "配套平面图",
+      "chooseAmenityPlan": "选择配套平面图",
+      "amenityPlanAlt": "Cyra Estero 配套平面图 – {name}",
+      "floorTitle": "标准层平面图",
+      "floorSub": "每层14户 · 户户带阳台",
+      "chooseFloor": "选择楼层平面图",
+      "floorAlt": "Cyra Estero 归仁楼层平面图 – {name}",
+      "perFloor": "每层14户",
+      "unitTypes": "户型",
+      "zoomHint": "将鼠标悬停（或点击）平面图即可放大。数据仅供参考，以买卖合同为准。",
+      "layoutTitle": "户型图",
+      "layoutSub": "面积依据开发商销售资料",
+      "chooseUnit": "选择户型",
+      "unitLayoutAlt": "Cyra Estero 户型图 {name}",
+      "unitPosAlt": "{name} 户型在楼层平面图上的位置",
+      "unitPos": "{name} 户型在楼层平面图上的位置",
+      "unitTitle": "{name} 户型",
+      "netArea": "套内面积",
+      "grossArea": "建筑面积",
+      "unitPrice": "获取 {name} 户型价格",
+      "productsTitle": "Cyra Estero 产品与价格",
+      "productsSub": "开发商尚未公布正式价格。登记即可优先获取价格表和销售政策。",
+      "area": "面积",
+      "price": "价格",
+      "getDetailPrice": "获取详细价格表",
+      "mediaTitle": "图片与视频",
+      "brochureAlt": "Cyra Estero 项目宣传册",
+      "brochureSub": "下载项目宣传册",
+      "builtBy": "开发建设",
+      "agentBefore": "Terra Viet Land 是本项目的",
+      "agentStrong": "官方一级代理",
+      "agentAfter": "。",
+      "overviewTitle": "项目概况",
+      "overviewNote": "信息与图片仅供参考，可能根据开发商调整而变化，以买卖合同为准。",
+      "faqTitle": "项目常见问题",
+      "formTitle": "获取 Cyra Estero 价格表",
+      "formSub": "留下您的联系方式，开发商公布后，顾问将第一时间为您发送价格表、销售政策和可售房源。",
+      "hotline": "咨询热线："
     }
   }
 }

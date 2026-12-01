@@ -1,25 +1,25 @@
 /**
- * ĐA NGÔN NGỮ (Tiếng Việt / English / Русский) – tự viết, không cần cài thêm thư viện.
+ * ĐA NGÔN NGỮ (Tiếng Việt / English / 中文) – tự viết, không cần cài thêm thư viện.
  *
- * - Đường dẫn: tiếng Việt ở gốc (/du-an), tiếng Anh /en/projects, tiếng Nga /ru/projects
+ * - Đường dẫn: tiếng Việt ở gốc (/du-an), tiếng Anh /en/projects, tiếng Trung /zh/projects
  *   -> Google lập chỉ mục riêng từng ngôn ngữ (có thẻ hreflang).
  * - t('nav.home')           : lấy chữ theo ngôn ngữ đang chọn
  * - lp('/du-an')            : đổi đường dẫn tiếng Việt sang đường dẫn của ngôn ngữ hiện tại
- * - tx(obj, 'title')        : lấy trường đã dịch do admin nhập (titleEn / titleRu), không có thì ''
- * - pick({ vi, en, ru })    : chọn bản dữ liệu theo ngôn ngữ
+ * - tx(obj, 'title')        : lấy trường đã dịch do admin nhập (titleEn / titleZh), không có thì ''
+ * - pick({ vi, en, zh })    : chọn bản dữ liệu theo ngôn ngữ
  */
 import { computed, ref } from 'vue'
 import vi from './messages/vi'
 import en from './messages/en'
-import ru from './messages/ru'
+import zh from './messages/zh'
 
 export const LOCALES = [
   { code: 'vi', label: 'VI', name: 'Tiếng Việt', htmlLang: 'vi', og: 'vi_VN', dateLocale: 'vi-VN' },
   { code: 'en', label: 'EN', name: 'English', htmlLang: 'en', og: 'en_US', dateLocale: 'en-GB' },
-  { code: 'ru', label: 'RU', name: 'Русский', htmlLang: 'ru', og: 'ru_RU', dateLocale: 'ru-RU' }
+  { code: 'zh', label: 'ZH', name: '中文', htmlLang: 'zh-CN', og: 'zh_CN', dateLocale: 'zh-CN' }
 ]
 export const DEFAULT_LOCALE = 'vi'
-const messages = { vi, en, ru }
+const messages = { vi, en, zh }
 
 export const locale = ref(DEFAULT_LOCALE)
 export const localeInfo = computed(() => LOCALES.find((l) => l.code === locale.value) || LOCALES[0])
@@ -42,11 +42,11 @@ export function t(key, params) {
   return s.replace(/\{(\w+)\}/g, (_, k) => (params[k] ?? ''))
 }
 
-/** Trường do admin nhập theo ngôn ngữ: tx(post,'title') -> post.title (vi) | post.titleEn | post.titleRu */
+/** Trường do admin nhập theo ngôn ngữ: tx(post,'title') -> post.title (vi) | post.titleEn | post.titleZh */
 export function tx(obj, field) {
   if (!obj) return ''
   if (locale.value === 'vi') return obj[field] ?? ''
-  const suffix = locale.value === 'en' ? 'En' : 'Ru'
+  const suffix = locale.value === 'en' ? 'En' : 'Zh'
   return obj[field + suffix] ?? ''
 }
 
@@ -56,25 +56,25 @@ export function hasTx(obj, fields = ['title']) {
   return fields.every((f) => String(tx(obj, f) || '').replace(/<[^>]+>/g, '').trim().length > 0)
 }
 
-/** Chọn dữ liệu theo ngôn ngữ từ object { vi, en, ru } */
+/** Chọn dữ liệu theo ngôn ngữ từ object { vi, en, zh } */
 export const pick = (o) => (o ? o[locale.value] ?? o.vi : o)
 
 // ---------------- ĐƯỜNG DẪN ----------------
-// Đoạn đầu đường dẫn tiếng Việt -> tiếng Anh/Nga (dự án giữ nguyên tên riêng)
+// Đoạn đầu đường dẫn tiếng Việt -> tiếng Anh/Trung (dự án giữ nguyên tên riêng)
 const SEGMENTS = {
-  'du-an': { en: 'projects', ru: 'projects' },
-  'tin-tuc': { en: 'news', ru: 'news' },
-  'lien-he': { en: 'contact', ru: 'contact' },
-  've-chung-toi': { en: 'about', ru: 'about' }
+  'du-an': { en: 'projects', zh: 'projects' },
+  'tin-tuc': { en: 'news', zh: 'news' },
+  'lien-he': { en: 'contact', zh: 'contact' },
+  've-chung-toi': { en: 'about', zh: 'about' }
 }
 const REVERSE = Object.fromEntries(
-  Object.entries(SEGMENTS).flatMap(([vi, m]) => [[`en:${m.en}`, vi], [`ru:${m.ru}`, vi]])
+  Object.entries(SEGMENTS).flatMap(([vi, m]) => [[`en:${m.en}`, vi], [`zh:${m.zh}`, vi]])
 )
 
 /** /en/projects?x=1 -> { lang: 'en', base: '/du-an?x=1' } (base = đường dẫn tiếng Việt) */
 export function splitPath(fullPath) {
   const [pathPart, rest = ''] = fullPath.split(/(?=[?#])/)
-  const m = pathPart.match(/^\/(en|ru)(?=\/|$)(.*)$/)
+  const m = pathPart.match(/^\/(en|zh)(?=\/|$)(.*)$/)
   if (!m) return { lang: 'vi', base: pathPart + rest }
   const lang = m[1]
   const tail = m[2] || '/'

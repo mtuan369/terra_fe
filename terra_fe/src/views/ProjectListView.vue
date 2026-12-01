@@ -12,7 +12,8 @@
         <article 
           v-for="(project, index) in projects" 
           :key="project.id || index" 
-          class="bg-white rounded-sm shadow-xl border border-terra-gold/20 overflow-hidden group hover:-translate-y-2 transition-transform duration-500 flex flex-col"
+          class="bg-white rounded-sm shadow-xl border overflow-hidden group hover:-translate-y-2 transition-transform duration-500 flex flex-col"
+          :class="project.link === FEATURED ? 'border-terra-red ring-2 ring-terra-red/30 md:col-span-2 lg:col-span-2' : 'border-terra-gold/20'"
           data-aos="fade-up"
           :data-aos-delay="(index % 3) * 100"
         >
@@ -27,6 +28,7 @@
             <div class="absolute top-4 left-4 bg-terra-red text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 shadow-md">
               {{ project.tagline || t('projects.featured') }}
             </div>
+            <div v-if="project.link === FEATURED" class="absolute right-4 top-4 bg-terra-gold-light px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-terra-ink shadow-md">★ {{ t('projects.featured') }}</div>
           </router-link>
 
           <!-- Thông tin dự án -->
@@ -92,13 +94,13 @@ const TEXT = {
     ['Altara Residences Quy Nhon', 'Sea-view apartments with long-term pink book (title) in the city centre: 479 smart-design units, ready to move in.', 'Long-term ownership title'],
     ['Cyra Estero Quy Nhon', 'Riverside apartments on the Ha Thanh River by CNT Group: 18 floors, 210 units from studio to 3 bedrooms, every unit with a loggia, 25+ on-site amenities.', 'Quality riverside living']
   ],
-  ru: [
-    ['Simona Heights', 'Комплекс с двумя самыми престижными фасадами в центре Старого квартала Куинёна, всего в 300 м от моря, с панорамным видом на море и лагуну Тхинай.', 'Апартаменты класса люкс'],
-    ["Q'Terra", 'Новое название проекта Q1 Tower Quy Nhon: улица Нго Май, 1, прямо у площади Нгуен Тат Тхань и городского пляжа Куинёна.', 'Апартаменты у моря'],
-    ['The Sailing Quy Nhon', 'Апартаменты у моря в бессрочной собственности: 3 фасада на главные улицы, 41 этаж, 19 квартир на этаже, в самом центре Куинёна.', 'Бессрочная собственность'],
-    ['The Ocean Resort Quy Nhon', 'Самый роскошный курортный комплекс на полуострове Нёнхой: 290 вилл на берегу моря под управлением Fusion.', 'Пляжные виллы 5*'],
-    ['Altara Residences Quy Nhon', 'Апартаменты у моря в центре города с долгосрочным свидетельством о собственности: 479 квартир с продуманной планировкой, готовы к заселению.', 'Долгосрочная собственность'],
-    ['Cyra Estero Quy Nhon', 'Апартаменты на берегу реки Хатхань от CNT Group: 18 этажей, 210 квартир от студий до 3 спален, у каждой лоджия, более 25 объектов инфраструктуры.', 'Жизнь у реки']
+  zh: [
+    ['Simona Heights', '坐落于归仁古城中心两条最珍贵的临街位置，距海仅300米，饱览大海与施耐潟湖全景。', '豪华公寓'],
+    ["Q'Terra", '原 Q1 Tower 归仁项目的新名称，位于吴梅街1号，紧邻阮必成广场和归仁海滩。', '海景公寓'],
+    ['The Sailing 归仁', '永久产权海景公寓：三面临主干道，41层，每层19户，位于归仁滨海中心。', '永久产权'],
+    ['The Ocean Resort 归仁', '仁会最奢华的海滨度假综合体，290栋海滨别墅，由 Fusion 运营。', '五星级海滨别墅'],
+    ['Altara Residences 归仁', '市中心长期产权海景公寓：479套智能设计公寓，现房可即刻入住。', '长期产权'],
+    ['Cyra Estero 归仁', 'CNT 集团河清河畔公寓：18层，210套开间至三居室，户户带阳台，25项以上内部配套。', '品质滨河生活']
   ]
 }
 const META = [
@@ -118,25 +120,32 @@ const projects = ref([])
 
 const pathToId = { '/simona-heights': 1, '/qterra': 2, '/the-sailing': 3, '/the-ocean-resort': 4, '/altara-residences': 5, '/cyra-estero': 6 }
 
+const CODES = { '/simona-heights': 'SimonaHeights', '/qterra': 'QTerra', '/the-sailing': 'TheSailing', '/the-ocean-resort': 'OceanResort', '/altara-residences': 'Altara', '/cyra-estero': 'CyraEstero' }
+// Cyra Estero là dự án trọng điểm: luôn đứng đầu, thẻ lớn
+const FEATURED = '/cyra-estero'
+const arrange = (list) => [...list].sort((a, b) => (b.link === FEATURED) - (a.link === FEATURED) || (a.order ?? a.id) - (b.order ?? b.id))
+
 onMounted(async () => {
-  projects.value = defaultProjects
+  projects.value = arrange(defaultProjects)
   try {
     const res = await axios.get(`${API_BASE}/public/projects`)
     const apiData = res.data?.data || []
     if (!apiData.length) return
-    const byPath = Object.fromEntries(apiData.filter((p) => p.pagePath).map((p) => [p.pagePath, p]))
-    projects.value = defaultProjects
-      .filter((d) => !apiData.length || byPath[d.link]) // dự án bị ẩn trong admin thì ẩn khỏi danh sách
-      .map((d) => {
-        const p = byPath[d.link]
-        if (!p) return d
-        // Mô tả/khẩu hiệu admin nhập: tiếng Việt dùng trường gốc, EN/RU dùng trường đã dịch (trống thì giữ bản mặc định)
-        const name = locale.value === 'vi' ? p.projectName || d.name : d.name
-        return { ...d, name, description: tx(p, 'description') || d.description, tagline: tx(p, 'slogan') || d.tagline, image: p.imagePath ? assetUrl(p.imagePath) : d.image, order: p.sortOrder ?? pathToId[d.link] }
-      })
-      .sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id))
+    // Ghép theo mã dự án HOẶC đường dẫn. 6 dự án có trang riêng LUÔN hiển thị (trước đây Q'Terra và
+    // The Sailing biến mất khỏi danh sách khi bản ghi trong admin bị ẩn hoặc sai đường dẫn).
+    const byKey = {}
+    apiData.forEach((p) => {
+      if (p.pagePath) byKey[p.pagePath] = p
+      if (p.projectCode) byKey[p.projectCode] = p
+    })
+    projects.value = arrange(defaultProjects.map((d) => {
+      const p = byKey[CODES[d.link]] || byKey[d.link]
+      if (!p) return d
+      const name = locale.value === 'vi' ? p.projectName || d.name : d.name
+      return { ...d, name, description: tx(p, 'description') || d.description, tagline: tx(p, 'slogan') || d.tagline, image: p.imagePath ? assetUrl(p.imagePath) : d.image, order: p.sortOrder ?? pathToId[d.link] }
+    }))
   } catch {
-    projects.value = defaultProjects
+    projects.value = arrange(defaultProjects)
   }
 })
 </script>

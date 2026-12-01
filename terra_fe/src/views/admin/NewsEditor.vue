@@ -5,7 +5,7 @@
       <span v-if="isEdit" class="rounded-full px-2.5 py-0.5 text-xs font-bold" :class="form.isActive ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'">{{ form.isActive ? 'Đang hiển thị' : 'Nháp / đã ẩn' }}</span>
       <a v-if="isEdit && form.isActive" :href="`/tin-tuc/${form.slug}`" target="_blank" rel="noopener" class="text-sm font-bold text-terra-red hover:underline">Xem trên web ↗</a>
       <a v-if="isEdit && form.isActive && trDone.en" :href="`/en/news/${form.slug}`" target="_blank" rel="noopener" class="text-sm font-bold text-terra-red hover:underline">EN ↗</a>
-      <a v-if="isEdit && form.isActive && trDone.ru" :href="`/ru/news/${form.slug}`" target="_blank" rel="noopener" class="text-sm font-bold text-terra-red hover:underline">RU ↗</a>
+      <a v-if="isEdit && form.isActive && trDone.zh" :href="`/zh/news/${form.slug}`" target="_blank" rel="noopener" class="text-sm font-bold text-terra-red hover:underline">ZH ↗</a>
     </div>
 
     <div v-if="restorable" class="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-terra-gold bg-terra-gold-bg px-4 py-3 text-sm">
@@ -79,12 +79,12 @@
           </label>
         </section>
 
-        <!-- BẢN DỊCH: bài chỉ hiện ở trang tiếng Anh / tiếng Nga khi đã nhập tiêu đề + nội dung của ngôn ngữ đó -->
+        <!-- BẢN DỊCH: bài chỉ hiện ở trang tiếng Anh / tiếng Trung khi đã nhập tiêu đề + nội dung của ngôn ngữ đó -->
         <section class="rounded-xl border border-terra-gold/40 bg-white p-4 shadow-sm md:p-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-terra-ink">Bản dịch tiếng Anh / tiếng Nga</h3>
-              <p class="mt-0.5 text-xs text-gray-500">Không bắt buộc. Bài chưa dịch sẽ <b>không hiện</b> ở trang /en và /ru (khách nước ngoài không thấy chữ tiếng Việt).</p>
+              <h3 class="font-bold text-terra-ink">Bản dịch tiếng Anh / tiếng Trung</h3>
+              <p class="mt-0.5 text-xs text-gray-500">Không bắt buộc. Bài chưa dịch sẽ <b>không hiện</b> ở trang /en và /zh (khách nước ngoài không thấy chữ tiếng Việt).</p>
             </div>
             <div class="flex rounded-lg border border-gray-200 p-0.5 text-sm font-bold">
               <button v-for="l in TR_LANGS" :key="l.code" type="button" class="flex items-center gap-1.5 rounded-md px-3 py-1.5" :class="trTab === l.code ? 'bg-terra-ink text-white' : 'text-gray-600 hover:bg-gray-50'" @click="trTab = l.code">
@@ -102,7 +102,7 @@
             </p>
             <label class="block">
               <span class="lbl">Tiêu đề ({{ trLang.label }})</span>
-              <input v-model="form['title' + trSuffix]" type="text" maxlength="255" class="field !font-bold" :placeholder="trLang.code === 'en' ? 'VD: Q\'Terra Quy Nhon price list – November 2026' : 'Напр.: Цены Q\'Terra Quy Nhon – ноябрь 2026'" />
+              <input v-model="form['title' + trSuffix]" type="text" maxlength="255" class="field !font-bold" :placeholder="trLang.code === 'en' ? 'VD: Q\'Terra Quy Nhon price list – November 2026' : '例如：Q\'Terra 归仁价格表 – 2026年11月'" />
             </label>
             <label class="block">
               <span class="lbl">Tóm tắt ({{ trLang.label }}) <em class="font-normal text-gray-400">– để trống sẽ tự lấy đoạn đầu bài</em></span>
@@ -188,26 +188,26 @@ const blank = () => ({
   title: '', slug: '', summary: '', content: '', projectCode: route.query.project || 'GLOBAL', categoryId: null,
   thumbnailPath: '', thumbnailAlt: '', focusKeyword: '', seoTitle: '', seoDescription: '', canonicalUrl: '',
   ogTitle: '', ogDescription: '', isIndex: true, isActive: false,
-  // Bản dịch tiếng Anh / tiếng Nga
+  // Bản dịch tiếng Anh / tiếng Trung
   titleEn: '', summaryEn: '', contentEn: '', seoTitleEn: '', seoDescriptionEn: '',
-  titleRu: '', summaryRu: '', contentRu: '', seoTitleRu: '', seoDescriptionRu: ''
+  titleZh: '', summaryZh: '', contentZh: '', seoTitleZh: '', seoDescriptionZh: ''
 })
-const TR_FIELDS = ['titleEn', 'summaryEn', 'contentEn', 'seoTitleEn', 'seoDescriptionEn', 'titleRu', 'summaryRu', 'contentRu', 'seoTitleRu', 'seoDescriptionRu']
+const TR_FIELDS = ['titleEn', 'summaryEn', 'contentEn', 'seoTitleEn', 'seoDescriptionEn', 'titleZh', 'summaryZh', 'contentZh', 'seoTitleZh', 'seoDescriptionZh']
 const form = reactive(blank())
 
 // ---- Bản dịch ----
 const TR_LANGS = [
   { code: 'en', label: 'EN', name: 'tiếng Anh', path: '/en/news' },
-  { code: 'ru', label: 'RU', name: 'tiếng Nga', path: '/ru/news' }
+  { code: 'zh', label: 'ZH', name: 'tiếng Trung', path: '/zh/news' }
 ]
 const trTab = ref('en')
 const trKey = ref(0) // tăng để nạp lại trình soạn thảo sau khi chép nội dung
 const trLang = computed(() => TR_LANGS.find((l) => l.code === trTab.value))
-const trSuffix = computed(() => (trTab.value === 'en' ? 'En' : 'Ru'))
+const trSuffix = computed(() => (trTab.value === 'en' ? 'En' : 'Zh'))
 const hasText = (html) => !!(html || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim() || (html || '').includes('<img')
 const trDone = computed(() => ({
   en: !!form.titleEn.trim() && hasText(form.contentEn),
-  ru: !!form.titleRu.trim() && hasText(form.contentRu)
+  zh: !!form.titleZh.trim() && hasText(form.contentZh)
 }))
 // Chép nội dung tiếng Việt (giữ nguyên ảnh, bố cục) để người dịch sửa chữ trực tiếp
 const copyFromVi = () => {

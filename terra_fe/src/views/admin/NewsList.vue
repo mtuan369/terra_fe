@@ -34,8 +34,8 @@
             <span v-if="p.categoryId" class="rounded-full bg-blue-50 px-2 py-0.5 text-blue-700">{{ categoryName(p.categoryId) }}</span>
             <span class="rounded-full px-2 py-0.5" :class="seo(p) >= 75 ? 'bg-green-50 text-green-700' : seo(p) >= 50 ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-600'">SEO {{ seo(p) }}</span>
             <span v-if="!p.isIndex" class="rounded-full bg-gray-800 px-2 py-0.5 text-white">noindex</span>
-            <!-- Đã có bản dịch tiếng Anh / tiếng Nga chưa (chưa dịch = không hiện ở /en, /ru) -->
-            <span v-for="l in ['En', 'Ru']" :key="l" class="rounded-full px-2 py-0.5" :class="p['title' + l] && p['content' + l] ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'" :title="p['title' + l] && p['content' + l] ? 'Đã dịch' : 'Chưa dịch'">{{ l.toUpperCase() }}</span>
+            <!-- Đã có bản dịch tiếng Anh / tiếng Trung chưa (chưa dịch = không hiện ở /en, /zh) -->
+            <span v-for="l in ['En', 'Zh']" :key="l" class="rounded-full px-2 py-0.5" :class="p['title' + l] && p['content' + l] ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'" :title="p['title' + l] && p['content' + l] ? 'Đã dịch' : 'Chưa dịch'">{{ l.toUpperCase() }}</span>
             <span class="font-normal text-gray-400">{{ fmtDateTime(p.updatedAt || p.createdAt) }}</span>
           </div>
         </div>
@@ -107,7 +107,7 @@ const toggle = async (p) => {
 }
 
 const remove = async (p) => {
-  if (!confirm(`Xóa hẳn bài "${p.title}"? Bài sẽ biến mất khỏi website và không khôi phục được.\n(Muốn tạm ẩn thì bấm "Ẩn".)`)) return
+  if (!confirm(`Xóa bài "${p.title}"? Bài sẽ biến mất khỏi website và nằm trong Thùng rác 30 ngày (khôi phục được).\n(Muốn tạm ẩn thì bấm "Ẩn".)`)) return
   try {
     await adminApi.delete(`/admin/news/${p.id}`)
     posts.value = posts.value.filter((x) => x.id !== p.id)

@@ -16,7 +16,7 @@
     <p class="rounded-lg border border-terra-gold/40 bg-terra-gold-bg px-4 py-3 text-xs leading-relaxed text-terra-dark">
       Khi dự án có ít nhất 1 sản phẩm đang hiển thị, bảng giá trên website sẽ dùng dữ liệu ở đây thay cho bảng giá mặc định.
       Sửa giá hoặc đổi ảnh xong, website cập nhật ngay.
-      <br />Trang <b>tiếng Anh / tiếng Nga</b> chỉ dùng bảng giá này khi <b>mọi</b> sản phẩm đang hiển thị đã nhập tên EN/RU; nếu chưa, trang đó hiện bảng giá mặc định đã dịch sẵn.
+      <br />Trang <b>tiếng Anh / tiếng Trung</b> chỉ dùng bảng giá này khi <b>mọi</b> sản phẩm đang hiển thị đã nhập tên EN/ZH; nếu chưa, trang đó hiện bảng giá mặc định đã dịch sẵn.
     </p>
 
     <p v-if="loading" class="py-10 text-center text-sm text-gray-500">Đang tải...</p>
@@ -32,7 +32,7 @@
           <tr v-for="p in items" :key="p.id" :class="p.isActive ? '' : 'opacity-60'">
             <td class="px-4 py-2"><img :src="assetUrl(p.imagePath)" :alt="p.imageAlt || p.title" class="h-14 w-20 rounded object-cover" /></td>
             <td class="px-4 py-2 font-bold text-terra-ink">{{ p.title }}<span v-if="p.note" class="block text-xs font-normal text-gray-500">{{ p.note }}</span>
-              <span class="mt-1 flex gap-1 text-[10px] font-bold"><span :class="p.titleEn ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'" class="rounded px-1.5">EN</span><span :class="p.titleRu ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'" class="rounded px-1.5">RU</span></span></td>
+              <span class="mt-1 flex gap-1 text-[10px] font-bold"><span :class="p.titleEn ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'" class="rounded px-1.5">EN</span><span :class="p.titleZh ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'" class="rounded px-1.5">ZH</span></span></td>
             <td class="px-4 py-2">{{ p.areaOrTier }}</td>
             <td class="px-4 py-2 font-bold text-terra-red">{{ p.price }}</td>
             <td class="px-4 py-2">{{ p.sortOrder || 0 }}</td>
@@ -74,10 +74,10 @@
           </div>
           <label class="block"><span class="lbl">Ghi chú ngắn</span><input v-model="form.note" type="text" maxlength="500" placeholder="VD: View biển, tầng cao" class="field" /></label>
 
-          <!-- Bản dịch cho trang tiếng Anh / tiếng Nga -->
-          <details class="rounded-lg border border-terra-gold/40 bg-terra-paper p-3" :open="!!(form.titleEn || form.titleRu)">
-            <summary class="cursor-pointer text-sm font-bold text-terra-ink">Bản dịch tiếng Anh / tiếng Nga <span class="font-normal text-gray-500">(không bắt buộc)</span></summary>
-            <div v-for="l in [{ s: 'En', n: 'Tiếng Anh', ph: ['2-bedroom apartment', '60.6 m²', 'VND 3bn/unit or On request', 'Sea view, high floor'] }, { s: 'Ru', n: 'Tiếng Nga', ph: ['Апартаменты с 2 спальнями', '60,6 м²', '3 млрд донгов или По запросу', 'Вид на море, высокий этаж'] }]" :key="l.s" class="mt-3 grid gap-2 sm:grid-cols-2">
+          <!-- Bản dịch cho trang tiếng Anh / tiếng Trung -->
+          <details class="rounded-lg border border-terra-gold/40 bg-terra-paper p-3" :open="!!(form.titleEn || form.titleZh)">
+            <summary class="cursor-pointer text-sm font-bold text-terra-ink">Bản dịch tiếng Anh / tiếng Trung <span class="font-normal text-gray-500">(không bắt buộc)</span></summary>
+            <div v-for="l in [{ s: 'En', n: 'Tiếng Anh', ph: ['2-bedroom apartment', '60.6 m²', 'VND 3bn/unit or On request', 'Sea view, high floor'] }, { s: 'Zh', n: 'Tiếng Trung', ph: ['两居室公寓', '60.6 m²', '30亿越南盾/套 或 请咨询', '海景，高楼层'] }]" :key="l.s" class="mt-3 grid gap-2 sm:grid-cols-2">
               <p class="text-xs font-bold uppercase tracking-wider text-terra-gold-dark sm:col-span-2">{{ l.n }}</p>
               <input v-model="form['title' + l.s]" type="text" maxlength="150" :placeholder="'Tên: ' + l.ph[0]" class="field sm:col-span-2" />
               <input v-model="form['area' + l.s]" type="text" maxlength="150" :placeholder="'Diện tích: ' + l.ph[1]" class="field" />
@@ -149,8 +149,8 @@ const pickerOpen = ref(false)
 const saving = ref(false)
 const file = ref(null)
 const preview = ref('')
-const form = reactive({ id: null, title: '', area: '', price: '', note: '', imageAlt: '', sortOrder: 0, imagePath: '', titleEn: '', areaEn: '', priceEn: '', noteEn: '', titleRu: '', areaRu: '', priceRu: '', noteRu: '' })
-const TR_KEYS = ['titleEn', 'areaEn', 'priceEn', 'noteEn', 'titleRu', 'areaRu', 'priceRu', 'noteRu']
+const form = reactive({ id: null, title: '', area: '', price: '', note: '', imageAlt: '', sortOrder: 0, imagePath: '', titleEn: '', areaEn: '', priceEn: '', noteEn: '', titleZh: '', areaZh: '', priceZh: '', noteZh: '' })
+const TR_KEYS = ['titleEn', 'areaEn', 'priceEn', 'noteEn', 'titleZh', 'areaZh', 'priceZh', 'noteZh']
 
 const pagePath = computed(() => projects.value.find((p) => p.projectCode === project.value)?.pagePath)
 
@@ -171,8 +171,8 @@ const openForm = (p = null) => {
   Object.assign(form, p
     ? { id: p.id, title: p.title, area: p.areaOrTier || '', price: p.price || '', note: p.note || '', imageAlt: p.imageAlt || '', sortOrder: p.sortOrder || 0, imagePath: '',
         titleEn: p.titleEn || '', areaEn: p.areaOrTierEn || '', priceEn: p.priceEn || '', noteEn: p.noteEn || '',
-        titleRu: p.titleRu || '', areaRu: p.areaOrTierRu || '', priceRu: p.priceRu || '', noteRu: p.noteRu || '' }
-    : { id: null, title: '', area: '', price: '', note: '', imageAlt: '', sortOrder: (items.value.length + 1), imagePath: '', titleEn: '', areaEn: '', priceEn: '', noteEn: '', titleRu: '', areaRu: '', priceRu: '', noteRu: '' })
+        titleZh: p.titleZh || '', areaZh: p.areaOrTierZh || '', priceZh: p.priceZh || '', noteZh: p.noteZh || '' }
+    : { id: null, title: '', area: '', price: '', note: '', imageAlt: '', sortOrder: (items.value.length + 1), imagePath: '', titleEn: '', areaEn: '', priceEn: '', noteEn: '', titleZh: '', areaZh: '', priceZh: '', noteZh: '' })
   preview.value = p ? assetUrl(p.imagePath) : ''
   formOpen.value = true
 }

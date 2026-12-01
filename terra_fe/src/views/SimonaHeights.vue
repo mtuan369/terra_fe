@@ -1,5 +1,5 @@
 <template>
-  <div class="overflow-hidden">
+  <div class="overflow-x-clip">
     <!-- 1. HERO -->
     <section class="relative flex min-h-[70vh] md:min-h-[80vh] items-center overflow-hidden bg-terra-ink">
       <img :src="simona.gallery[0].src" class="absolute inset-0 h-full w-full object-cover md:hidden" alt="Simona Heights" />
@@ -21,6 +21,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Mục lục nhanh: đưa mọi thông tin dự án lên ngay đầu trang -->
+    <ProjectQuickNav />
 
     <!-- Số liệu nhanh -->
     <section class="border-b border-terra-gold/30 bg-white" data-aos="fade-up">
@@ -91,7 +94,7 @@
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading data-aos="fade-up">{{ simona.ui.productsTitle }}</SectionHeading>
 
-        <div class="mt-10 md:mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="mt-10 md:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           <article v-for="(item, i) in dynamicProducts" :key="item.key" class="flex flex-col overflow-hidden border border-terra-gold/30 bg-white shadow-sm group" data-aos="fade-up" :data-aos-delay="i * 100">
             <div class="aspect-[4/3] bg-gray-100 overflow-hidden relative">
               <img :src="item.image" :alt="item.title" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110" />
@@ -101,6 +104,7 @@
               <div class="mx-auto my-3 md:my-4 h-[2px] w-12 bg-terra-red"></div>
               <p v-if="item.tier" class="text-sm text-terra-mid">{{ simona.ui.segment }} <strong class="text-terra-ink">{{ item.tier }}</strong></p>
               <p v-if="item.price" class="mt-1 text-sm text-terra-mid">{{ simona.ui.priceFrom }} <strong class="text-terra-red">{{ item.price }}</strong></p>
+              <UnitPhotos class="mt-3 block" project="SimonaHeights" :type="unitKey(item)" />
               <button type="button" class="mt-5 md:mt-6 w-full bg-terra-ink px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-terra-red focus:outline-none" @click="askAndTrack('san-pham', item.title)">
                 {{ simona.ui.getDetailPrice }}
               </button>
@@ -108,12 +112,15 @@
           </article>
         </div>
 
-        <p class="mt-8 text-center text-terra-dark font-sans text-sm md:text-base" data-aos="fade-in" data-aos-delay="400">
+        <p v-if="simona.productExtra.length" class="mt-8 text-center text-terra-dark font-sans text-sm md:text-base" data-aos="fade-in" data-aos-delay="400">
           {{ simona.ui.alsoHas }}
           <button v-for="(x, i) in simona.productExtra" :key="x" type="button" class="mx-1 font-semibold text-terra-red underline underline-offset-4 hover:text-terra-red-deep" @click="askAndTrack('san-pham', x)">{{ x }}<span v-if="i < simona.productExtra.length - 1" class="text-terra-dark no-underline">,</span></button>
         </p>
       </div>
     </section>
+    <!-- Pháp lý & chính sách bán hàng -->
+    <ProjectDocs project-code="SimonaHeights" />
+
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
     <ProjectExtras project-code="SimonaHeights" />
 
@@ -179,6 +186,7 @@
 </template>
 
 <script setup>
+import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
 import { ref, onMounted } from 'vue'
 import AOS from 'aos'
 import ArchSketch from '@/components/ArchSketch.vue'
@@ -189,6 +197,9 @@ import LeadForm from '@/components/LeadForm.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import TabList from '@/components/TabList.vue'
 import ProjectNews from '@/components/ProjectNews.vue'
+import UnitPhotos from '@/components/UnitPhotos.vue'
+import ProjectDocs from '@/components/ProjectDocs.vue'
+import { unitCover, unitKey } from '@/data/units'
 import ProjectExtras from '@/components/ProjectExtras.vue' // IMPORT MỚI
 import { company } from '@/data/company'
 import { simona as simonaBase, simonaI18n } from '@/data/simona'
@@ -227,10 +238,10 @@ const tabs = [
   { key: 'sa-ban', label: simona.ui.tabMaster }
 ]
 
-const productImages = { '1pn': imgSimona1PN, '2pn': imgSimona2PN, '3pn': imgSimona3PN, triple: imgSimonaTriple }
+const productImages = { '1pn': imgSimona1PN, '2pn': imgSimona2PN, '3pn': imgSimona3PN, triple: imgSimonaTriple, penthouse: unitCover('SimonaHeights', 'penthouse') }
 const staticProducts = simona.products.map((p) => ({ ...p, image: productImages[p.key], key: p.key }))
 
-// Ảnh / sản phẩm từ trang quản trị (EN/RU: chỉ dùng khi đã dịch, nếu không dùng bản mặc định đã dịch)
+// Ảnh / sản phẩm từ trang quản trị (EN/ZH: chỉ dùng khi đã dịch, nếu không dùng bản mặc định đã dịch)
 const dynamicGallery = ref([])
 const fetchGallery = async () => { dynamicGallery.value = await loadMedia('SimonaHeights', 'GALLERY', simona.gallery, { name: 'Simona Heights', defaultCaption: 'Phối cảnh Simona Heights' }) }
 const dynamicAmenities = ref([])

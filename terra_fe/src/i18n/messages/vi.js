@@ -30,6 +30,11 @@ export default {
     language: 'Ngôn ngữ'
   },
   footer: {
+    privacy: "Chính sách bảo mật",
+    terms: "Điều khoản sử dụng",
+    cookie: "Chính sách cookie",
+    cookieSettings: "Cài đặt cookie",
+    legalNav: "Thông tin pháp lý",
     about: 'Đơn vị phân phối bất động sản cao cấp tại Quy Nhơn. Chúng tôi chuyên tâm chọn lọc các sản phẩm có pháp lý minh bạch, đem lại giá trị sống và tiềm năng đầu tư dài hạn cho khách hàng.',
     contact: 'Liên hệ',
     projects: 'Dự án đang phân phối',
@@ -221,5 +226,32 @@ export default {
     registerVisit: 'Đăng ký tham quan',
     downloadDocs: 'Nhận tài liệu dự án',
     disclaimer: 'Thông tin mang tính tham khảo, có thể thay đổi theo chính sách của chủ đầu tư.'
+  },
+  legal: {
+    updated: "Cập nhật lần cuối:",
+    viOnly: "",
+    toc: "Nội dung chính",
+    breadcrumb: "Đường dẫn"
+  },
+  cookie: {
+    title: "Thông báo cookie",
+    text: "Chúng tôi dùng cookie cần thiết để website hoạt động, và (khi bạn đồng ý) cookie phân tích, quảng cáo để cải thiện trải nghiệm. Xem",
+    accept: "Đồng ý",
+    decline: "Từ chối"
+  },
+  cta: {
+    kicker: "Hỗ trợ miễn phí",
+    title: "Nhận bảng giá & tư vấn {name}",
+    sub: "Để lại số điện thoại, chuyên viên Terra Việt Land gửi bảng giá mới nhất, chính sách bán hàng và căn còn trống trong ít phút.",
+    later: "Để sau"
+  },
+  docs: {
+    title: "Pháp lý & Chính sách bán hàng",
+    sub: "Hồ sơ pháp lý và chính sách bán hàng mới nhất của dự án do chủ đầu tư công bố.",
+    legal: "Hồ sơ pháp lý",
+    policy: "Chính sách bán hàng",
+    view: "Xem tài liệu",
+    request: "Nhận bản đầy đủ",
+    more: "Xem thêm hồ sơ pháp lý"
   }
 }
