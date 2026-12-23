@@ -64,8 +64,7 @@ export const pick = (o) => (o ? o[locale.value] ?? o.vi : o)
 const SEGMENTS = {
   'du-an': { en: 'projects', zh: 'projects' },
   'tin-tuc': { en: 'news', zh: 'news' },
-  'lien-he': { en: 'contact', zh: 'contact' },
-  've-chung-toi': { en: 'about', zh: 'about' }
+  'lien-he': { en: 'contact', zh: 'contact' }
 }
 const REVERSE = Object.fromEntries(
   Object.entries(SEGMENTS).flatMap(([vi, m]) => [[`en:${m.en}`, vi], [`zh:${m.zh}`, vi]])

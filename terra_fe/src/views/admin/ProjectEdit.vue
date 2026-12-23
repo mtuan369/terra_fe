@@ -20,7 +20,8 @@
         <section class="space-y-3 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block"><span class="lbl">Tên dự án</span><input v-model="form.projectName" type="text" maxlength="150" class="field" /></label>
-            <label class="block"><span class="lbl">Đường dẫn trang</span><input v-model="form.pagePath" type="text" class="field" placeholder="/qterra" /></label>
+            <label class="block"><span class="lbl">Đường dẫn trang <em v-if="corePath" class="font-normal text-gray-400">(cố định, không sửa được)</em></span>
+              <input v-model="form.pagePath" type="text" class="field" :class="corePath ? 'cursor-not-allowed bg-gray-100 text-gray-500' : ''" :readonly="!!corePath" placeholder="/ten-du-an" :title="corePath ? 'Địa chỉ trang dự án được cố định trong website. Đổi ở đây sẽ làm Google và link chia sẻ dẫn tới trang lỗi.' : ''" /></label>
             <label class="block"><span class="lbl">Slogan</span><input v-model="form.slogan" type="text" maxlength="255" class="field" /></label>
             <label class="block"><span class="lbl">Vị trí</span><input v-model="form.location" type="text" maxlength="255" class="field" /></label>
           </div>
@@ -98,7 +99,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import RichEditor from '@/components/admin/RichEditor.vue'
 import SeoPanel from '@/components/admin/SeoPanel.vue'
@@ -194,6 +195,11 @@ watch(form, () => { dirty.value = true }, { deep: true })
 const beforeUnload = (e) => { if (dirty.value && tab.value === 'info') { e.preventDefault(); e.returnValue = '' } }
 onMounted(() => { load(); window.addEventListener('beforeunload', beforeUnload) })
 onBeforeUnmount(() => window.removeEventListener('beforeunload', beforeUnload))
+// 6 dự án có trang riêng: đường dẫn cố định (đổi sẽ làm sitemap/Google trỏ tới trang lỗi)
+const CORE_PATHS = { SimonaHeights: '/simona-heights', QTerra: '/qterra', TheSailing: '/the-sailing', OceanResort: '/the-ocean-resort', Altara: '/altara-residences', CyraEstero: '/cyra-estero' }
+const corePath = computed(() => CORE_PATHS[code.value] || '')
+watch(corePath, (v) => { if (v) form.pagePath = v }, { immediate: true })
+watch(() => form.pagePath, () => { if (corePath.value && form.pagePath !== corePath.value) form.pagePath = corePath.value })
 </script>
 
 <style scoped>

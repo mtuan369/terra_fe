@@ -118,6 +118,9 @@
         </p>
       </div>
     </section>
+    <!-- Video dự án từ kênh YouTube công ty -->
+    <ProjectVideos project-code="SimonaHeights" />
+
     <!-- Pháp lý & chính sách bán hàng -->
     <ProjectDocs project-code="SimonaHeights" />
 
@@ -186,6 +189,7 @@
 </template>
 
 <script setup>
+import ProjectVideos from '@/components/ProjectVideos.vue'
 import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
 import { ref, onMounted } from 'vue'
 import AOS from 'aos'

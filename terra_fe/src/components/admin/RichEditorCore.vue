@@ -401,7 +401,6 @@ const linkGroups = computed(() => {
     { label: 'Trang chủ', url: '/' },
     { label: 'Danh sách dự án', url: '/du-an' },
     { label: 'Tin tức', url: '/tin-tuc' },
-    { label: 'Về chúng tôi', url: '/ve-chung-toi' },
     { label: 'Liên hệ', url: '/lien-he' }
   ]
   const proj = projects.value.filter((p) => p.pagePath).map((p) => ({ label: p.projectName, url: p.pagePath }))

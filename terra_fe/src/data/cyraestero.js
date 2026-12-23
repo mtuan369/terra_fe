@@ -129,10 +129,8 @@ export const cyraestero = {
     { src: '/images/units/cyraestero/tien-do/08.webp', caption: 'Tiến độ thi công móng hầm Cyra Estero (8/8)' }
   ],
 
-  videos: [
-    { id: 'AhJjXfQy8Ec', title: 'Phim giới thiệu Cyra Estero Quy Nhơn', poster: 'https://i.ytimg.com/vi/AhJjXfQy8Ec/hqdefault.jpg' },
-    { id: 'cIsLS7h-23A', title: 'Video dự án Cyra Estero Quy Nhơn', poster: 'https://i.ytimg.com/vi/cIsLS7h-23A/hqdefault.jpg' }
-  ],
+  // Video: đã gỡ (video cũ không đúng dự án). Có video chính thức thì thêm { id: '<mã YouTube>', title, poster } vào đây
+  videos: [],
 
   brochure: { title: 'Thông tin dự án Cyra Estero (PDF · 6 MB)', url: W + '2026/10/thong-tin-du-an.pdf', cover: W + '2026/10/document-img-01.jpg' },
 
@@ -195,7 +193,7 @@ export const cyraestero = {
     area: 'Diện tích',
     price: 'Giá',
     getDetailPrice: 'Nhận bảng giá chi tiết',
-    mediaTitle: 'Thư viện hình ảnh & video',
+    mediaTitle: 'Thư viện hình ảnh',
     brochureAlt: 'Tài liệu dự án Cyra Estero',
     brochureSub: 'Tải tài liệu giới thiệu dự án',
     builtBy: 'Kiến tạo bởi',
@@ -284,7 +282,6 @@ export const cyraesteroI18n = {
       { caption: 'Infinity pool' }, { caption: 'Ha Thanh riverside promenade' }, { caption: 'Riverside living space' }, { caption: 'Children’s playground' },
       { caption: 'Basement foundation construction (1/8)' }, { caption: 'Basement foundation construction (2/8)' }, { caption: 'Basement foundation construction (3/8)' }, { caption: 'Basement foundation construction (4/8)' }, { caption: 'Basement foundation construction (5/8)' }, { caption: 'Basement foundation construction (6/8)' }, { caption: 'Basement foundation construction (7/8)' }, { caption: 'Basement foundation construction (8/8)' }
     ],
-    videos: [{ title: 'Cyra Estero Quy Nhon introduction film' }, { title: 'Cyra Estero Quy Nhon project video' }],
     brochure: { title: 'Cyra Estero project information (PDF · 6 MB, Vietnamese)' },
     partners: [{ role: 'Developer' }, { role: 'Main contractor' }, { role: 'Design consultant' }, { role: 'Financing banks' }],
     faq: [
@@ -338,7 +335,7 @@ export const cyraesteroI18n = {
       area: 'Area',
       price: 'Price',
       getDetailPrice: 'Get detailed price list',
-      mediaTitle: 'Images & videos',
+      mediaTitle: 'Image gallery',
       brochureAlt: 'Cyra Estero project brochure',
       brochureSub: 'Download the project brochure',
       builtBy: 'Built by',
@@ -671,14 +668,6 @@ export const cyraesteroI18n = {
         "caption": "Cyra Estero 地下室基础施工进度（8/8）"
       }
     ],
-    "videos": [
-      {
-        "title": "Cyra Estero 归仁介绍影片"
-      },
-      {
-        "title": "Cyra Estero 归仁项目视频"
-      }
-    ],
     "brochure": {
       "title": "Cyra Estero 项目资料（PDF · 6 MB，越南语）"
     },
@@ -762,7 +751,7 @@ export const cyraesteroI18n = {
       "area": "面积",
       "price": "价格",
       "getDetailPrice": "获取详细价格表",
-      "mediaTitle": "图片与视频",
+      "mediaTitle": "图片库",
       "brochureAlt": "Cyra Estero 项目宣传册",
       "brochureSub": "下载项目宣传册",
       "builtBy": "开发建设",

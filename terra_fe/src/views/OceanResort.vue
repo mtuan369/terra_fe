@@ -68,6 +68,9 @@
       </div>
     </section>
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
+    <!-- Video dự án từ kênh YouTube công ty -->
+    <ProjectVideos project-code="OceanResort" />
+
     <!-- Pháp lý & chính sách bán hàng -->
     <ProjectDocs project-code="OceanResort" />
     <ProjectExtras project-code="OceanResort" />
@@ -114,6 +117,7 @@
 </template>
 
 <script setup>
+import ProjectVideos from '@/components/ProjectVideos.vue'
 import UnitPhotos from '@/components/UnitPhotos.vue'
 import { unitCover, unitKey } from '@/data/units'
 import ProjectQuickNav from '@/components/ProjectQuickNav.vue'

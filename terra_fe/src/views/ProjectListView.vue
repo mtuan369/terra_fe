@@ -13,7 +13,7 @@
           v-for="(project, index) in projects" 
           :key="project.id || index" 
           class="bg-white rounded-sm shadow-xl border overflow-hidden group hover:-translate-y-2 transition-transform duration-500 flex flex-col"
-          :class="project.link === FEATURED ? 'border-terra-red ring-2 ring-terra-red/30 md:col-span-2 lg:col-span-2' : 'border-terra-gold/20'"
+          :class="project.link === FEATURED ? 'border-terra-red ring-2 ring-terra-red/30' : 'border-terra-gold/20'"
           data-aos="fade-up"
           :data-aos-delay="(index % 3) * 100"
         >
@@ -121,7 +121,7 @@ const projects = ref([])
 const pathToId = { '/simona-heights': 1, '/qterra': 2, '/the-sailing': 3, '/the-ocean-resort': 4, '/altara-residences': 5, '/cyra-estero': 6 }
 
 const CODES = { '/simona-heights': 'SimonaHeights', '/qterra': 'QTerra', '/the-sailing': 'TheSailing', '/the-ocean-resort': 'OceanResort', '/altara-residences': 'Altara', '/cyra-estero': 'CyraEstero' }
-// Cyra Estero là dự án trọng điểm: luôn đứng đầu, thẻ lớn
+// Cyra Estero là dự án trọng điểm: luôn đứng đầu, viền đỏ + nhãn nổi bật (cùng kích thước các dự án khác)
 const FEATURED = '/cyra-estero'
 const arrange = (list) => [...list].sort((a, b) => (b.link === FEATURED) - (a.link === FEATURED) || (a.order ?? a.id) - (b.order ?? b.id))
 

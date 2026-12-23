@@ -67,7 +67,6 @@
           </ul>
           <p class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
             <router-link :to="lp('/tin-tuc')" class="hover:text-terra-red">{{ t('nav.news') }}</router-link>
-            <router-link :to="lp('/ve-chung-toi')" class="hover:text-terra-red">{{ t('nav.about') }}</router-link>
             <router-link :to="lp('/lien-he')" class="hover:text-terra-red">{{ t('nav.contact') }}</router-link>
           </p>
         </div>

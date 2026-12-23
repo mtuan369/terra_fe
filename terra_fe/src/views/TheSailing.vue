@@ -73,6 +73,9 @@
         </div>
       </div>
     </section>
+    <!-- Video dự án từ kênh YouTube công ty -->
+    <ProjectVideos project-code="TheSailing" />
+
     <!-- Pháp lý & chính sách bán hàng -->
     <ProjectDocs project-code="TheSailing" />
 
@@ -121,6 +124,7 @@
 </template>
 
 <script setup>
+import ProjectVideos from '@/components/ProjectVideos.vue'
 import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
 import UnitPhotos from '@/components/UnitPhotos.vue'
 import ProjectDocs from '@/components/ProjectDocs.vue'

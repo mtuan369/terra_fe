@@ -13,7 +13,6 @@ const admin = (path, name, component, title, subtitle = '') => ({ path, name, co
 const publicRoutes = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/du-an', name: 'project-list', component: () => import('../views/ProjectListView.vue') },
-  { path: '/ve-chung-toi', name: 'about', component: () => import('../views/AboutView.vue') },
   { path: '/lien-he', name: 'contact', component: () => import('../views/ContactView.vue') },
   { path: '/simona-heights', name: 'simona', component: () => import('../views/SimonaHeights.vue') },
   { path: '/qterra', name: 'qterra', component: () => import('../views/QTerra.vue') },
@@ -68,6 +67,10 @@ const router = createRouter({
     },
 
     { path: '/en/:pathMatch(.*)*', name: 'not-found-en', component: () => import('../views/NotFound.vue'), meta: { lang: 'en' } },
+    // Trang "Về chúng tôi" đã gỡ (12/2026): link cũ đưa về trang chủ đúng ngôn ngữ
+    { path: '/ve-chung-toi', redirect: '/' },
+    { path: '/en/about', redirect: '/en' },
+    { path: '/zh/about', redirect: '/zh' },
     // Trang tiếng Nga đã bỏ (11/2026): đưa link cũ /ru/... sang bản tiếng Trung
     { path: '/ru/:pathMatch(.*)*', redirect: (to) => '/zh/' + [].concat(to.params.pathMatch || []).join('/') },
     { path: '/zh/:pathMatch(.*)*', name: 'not-found-zh', component: () => import('../views/NotFound.vue'), meta: { lang: 'zh' } },
@@ -80,7 +83,29 @@ const router = createRouter({
   }
 })
 
+// Link dự án dài/sai đã từng gửi Google & chia sẻ (VD "/Cyra-estero-Quy-Nhon", "/The-Ocean-Resort- Quy- Nhon")
+// -> chuyển về đúng trang. Máy chủ nginx cũng chuyển 301 (xem deploy/nginx-terravietland.conf).
+const PROJECT_ALIASES = {
+  '/q-terra-quy-nhon': '/qterra', '/qterra-quy-nhon': '/qterra', '/q-terra': '/qterra',
+  '/the-sailing-quy-nhon': '/the-sailing',
+  '/the-ocean-resort-quy-nhon': '/the-ocean-resort', '/the-ocean-villas-quy-nhon': '/the-ocean-resort',
+  '/altara-residences-quy-nhon': '/altara-residences', '/altara-quy-nhon': '/altara-residences',
+  '/cyra-estero-quy-nhon': '/cyra-estero',
+  '/simona-heights-quy-nhon': '/simona-heights'
+}
+const aliasRedirect = (to) => {
+  let p = ''
+  try { p = decodeURIComponent(to.path) } catch { p = to.path }
+  p = p.toLowerCase().replace(/\s+/g, '').replace(/\/+$/, '')
+  const m = p.match(/^\/(en|zh)(\/.*)$/)
+  const prefix = m ? `/${m[1]}` : ''
+  const target = PROJECT_ALIASES[m ? m[2] : p]
+  return target ? { path: prefix + target, query: to.query, hash: to.hash, replace: true } : null
+}
+
 router.beforeEach((to) => {
+  const alias = aliasRedirect(to)
+  if (alias) return alias
   // Ngôn ngữ theo đường dẫn: /en/... = English, /zh/... = 中文, còn lại = Tiếng Việt (trang quản trị luôn tiếng Việt)
   setLocale(to.meta.lang || 'vi')
   const isAuthenticated = isTokenValid()

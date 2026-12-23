@@ -112,7 +112,6 @@ const links = [
   { to: '/', key: 'nav.home' },
   { to: '/du-an', key: 'nav.projects' },
   { to: '/tin-tuc', key: 'nav.news' },
-  { to: '/ve-chung-toi', key: 'nav.about' },
   { to: '/lien-he', key: 'nav.contact' }
 ]
 

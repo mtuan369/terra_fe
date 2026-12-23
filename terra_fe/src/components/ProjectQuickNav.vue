@@ -14,14 +14,14 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { pick } from '@/i18n'
 
 const L = pick({
-  vi: { aria: 'Mục lục dự án', cta: 'Nhận bảng giá', tong: 'Tổng quan', vitri: 'Vị trí', sp: 'Loại căn hộ', gia: 'Bảng giá', mb: 'Mặt bằng', layout: 'Layout căn', ti: 'Tiện ích', pc: 'Hình ảnh', pl: 'Pháp lý & CSBH', td: 'Tiến độ', faq: 'Hỏi đáp' },
-  en: { aria: 'Project contents', cta: 'Get price list', tong: 'Overview', vitri: 'Location', sp: 'Unit types', gia: 'Prices', mb: 'Floor plans', layout: 'Layouts', ti: 'Amenities', pc: 'Gallery', pl: 'Legal & policy', td: 'Progress', faq: 'FAQ' },
-  zh: { aria: '项目目录', cta: '获取价格表', tong: '概况', vitri: '位置', sp: '户型', gia: '价格', mb: '平面图', layout: '户型图', ti: '配套', pc: '图片', pl: '法律与政策', td: '进度', faq: '问答' }
+  vi: { aria: 'Mục lục dự án', cta: 'Nhận bảng giá', tong: 'Tổng quan', vitri: 'Vị trí', sp: 'Loại căn hộ', gia: 'Bảng giá', mb: 'Mặt bằng', layout: 'Layout căn', ti: 'Tiện ích', pc: 'Hình ảnh', pl: 'Pháp lý & CSBH', vid: 'Video', td: 'Tiến độ', faq: 'Hỏi đáp' },
+  en: { aria: 'Project contents', cta: 'Get price list', tong: 'Overview', vitri: 'Location', sp: 'Unit types', gia: 'Prices', mb: 'Floor plans', layout: 'Layouts', ti: 'Amenities', pc: 'Gallery', pl: 'Legal & policy', vid: 'Videos', td: 'Progress', faq: 'FAQ' },
+  zh: { aria: '项目目录', cta: '获取价格表', tong: '概况', vitri: '位置', sp: '户型', gia: '价格', mb: '平面图', layout: '户型图', ti: '配套', pc: '图片', pl: '法律与政策', vid: '视频', td: '进度', faq: '问答' }
 })
 // Thứ tự hiển thị; mục nào trang không có sẽ tự ẩn
 const ALL = [
   ['tong-quan', 'tong'], ['vi-tri', 'vitri'], ['san-pham', 'sp'], ['bang-gia', 'gia'], ['layout', 'layout'], ['mat-bang', 'mb'],
-  ['tien-ich', 'ti'], ['phoi-canh', 'pc'], ['thu-vien', 'pc'], ['phap-ly', 'pl'], ['tien-do', 'td'], ['hoi-dap', 'faq']
+  ['tien-ich', 'ti'], ['phoi-canh', 'pc'], ['thu-vien', 'pc'], ['video', 'vid'], ['phap-ly', 'pl'], ['tien-do', 'td'], ['hoi-dap', 'faq']
 ]
 const links = ref([])
 const active = ref('')

@@ -68,6 +68,9 @@
       </div>
     </section>
     <!-- Bài tổng quan + tài liệu do trang quản trị nhập -->
+    <!-- Video dự án từ kênh YouTube công ty -->
+    <ProjectVideos project-code="QTerra" />
+
     <!-- Pháp lý & chính sách bán hàng -->
     <ProjectDocs project-code="QTerra" />
     <ProjectExtras project-code="QTerra" />
@@ -206,6 +209,7 @@
 </template>
 
 <script setup>
+import ProjectVideos from '@/components/ProjectVideos.vue'
 import ProjectQuickNav from '@/components/ProjectQuickNav.vue'
 import ProjectDocs from '@/components/ProjectDocs.vue'
 import { computed, ref, onMounted } from 'vue'

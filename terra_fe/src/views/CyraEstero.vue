@@ -212,7 +212,7 @@
         <SectionHeading>{{ p.ui.mediaTitle }}</SectionHeading>
         <div class="mt-10"><ImageGallery :items="dynamicGallery" /></div>
 
-        <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <div v-if="p.videos.length" class="mt-12 grid gap-6 md:grid-cols-2">
           <div v-for="v in p.videos" :key="v.id" class="relative aspect-video overflow-hidden bg-black shadow-lg">
             <iframe v-if="playing === v.id" :src="`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`" :title="v.title" class="absolute inset-0 h-full w-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
             <button v-else type="button" class="group absolute inset-0" :aria-label="v.title" @click="playVideo(v)">
